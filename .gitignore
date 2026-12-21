@@ -1,0 +1,9 @@
+*.npy
+vo/
+out/
+dl/
+*_v.mp4
+*_a.mp4
+*_b.mp4
+*.wav
+__pycache__/

@@ -1,0 +1,23 @@
+{"rules":"See research/VIRAL_RESEARCH.md. Take the first topic with status 'todo'. Verify every fact from at least 2 reliable sources before writing. Mark it 'done' with date and links after posting. Research runs re-rank and add topics.",
+"topics":[
+{"slug":"detroit_canada","title":"Why Canada Is SOUTH of Detroit","angle":"correction + visible oddity: Windsor, Ontario lies south of Detroit; the border bends","format":"invisible line / correction","status":"todo"},
+{"slug":"reno_la","title":"Why Reno Is WEST of Los Angeles","angle":"correction: California coast slants, so Reno NV is west of LA","format":"correction + line","status":"todo"},
+{"slug":"bootheel","title":"Why Missouri Has a Bootheel","angle":"why does Missouri have it and not Arkansas (panhandle format)","format":"panhandle","status":"todo"},
+{"slug":"twelve_mile_circle","title":"Why Delaware Has a Perfect Circle Border","angle":"shape oddity: the Twelve-Mile Circle around New Castle","format":"strange border/shape","status":"todo"},
+{"slug":"kentucky_bend","title":"The Piece of Kentucky You Can't Drive To From Kentucky","angle":"exclave: Kentucky Bend in the Mississippi","format":"strange border","status":"todo"},
+{"slug":"lesotho","title":"The Country Completely Inside Another Country","angle":"enclave: Lesotho inside South Africa, highest low point","format":"strange border","status":"todo"},
+{"slug":"michigan_up","title":"Why Michigan Is Two Pieces","angle":"Toledo War: Michigan lost Toledo, got the Upper Peninsula","format":"why X has it and not Y","status":"todo"},
+{"slug":"panama_direction","title":"Why the Panama Canal Goes the 'Wrong' Way","angle":"correction: Atlantic end is west of the Pacific end","format":"correction + route","status":"todo"},
+{"slug":"china_one_timezone","title":"Why China Has Only One Time Zone","angle":"correction + visible stripes vs one block; sunrise at 10am in the west","format":"invisible line","status":"todo"},
+{"slug":"michigan_huron","title":"Why Lake Michigan and Lake Huron Are One Lake","angle":"correction: same water level, joined at Mackinac","format":"difference/correction","status":"todo"},
+{"slug":"turkey_two_continents","title":"Is Turkey in Europe or Asia?","angle":"confusion fixer: Bosporus line through Istanbul","format":"difference between","status":"todo"},
+{"slug":"australia_moon","title":"Australia Is Wider Than the Moon","angle":"size correction with overlay","format":"superlative/size","status":"todo"},
+{"slug":"derby_line","title":"The Library Split Between the USA and Canada","angle":"border line through a building (Haskell library)","format":"strange border","status":"todo"},
+{"slug":"mason_dixon","title":"The Invisible Line That Split America","angle":"Mason–Dixon line: a property survey that became North vs South","format":"invisible line","status":"todo"},
+{"slug":"kansas_city","title":"Why Kansas City Is Mostly in Missouri","angle":"confusion fixer: two Kansas Cities, the bigger one is in Missouri","format":"difference between","status":"todo"}
+],
+"done":[
+{"slug":"nordic","title":"Why Finland Isn't Scandinavian","posted":"2026-12-19"},
+{"slug":"arizona","title":"Why Arizona Doesn't Change Its Clocks","posted":"2026-12-20"},
+{"slug":"xmas","title":"Why Russia Celebrates Christmas on January 7th","posted":"2026-12-21"}
+]}
