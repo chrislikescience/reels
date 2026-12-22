@@ -57,3 +57,15 @@ Oklahoma Panhandle (26M), US Towns Surrounded by Canada (23M), Longest Swim With
 ## Frame-level notes
 See ../PLAYBOOK.md (visual vocabulary) and ../Asia_reel_frame_analysis.md (frame-by-frame timing of a 3M-view reel).
 Research runs should add a frame study of 1–2 top GeoGlobeTales Shorts per week here.
+
+## Update 2026-12-22 (before the Detroit reel)
+Our numbers: Finland 24.1k IG views (386 likes, 13 comments, 67 shares, 90 saves; 44 s avg watch).
+Christmas 5.0k IG views in its first 15 h (107 likes, 32 shares, 49 saves; 46 s avg watch, 55%) — trivia people save and send.
+Arizona ~2.7k IG across its two posts, 1.3k YT; weakest (quirk hook, no correction).
+Our comments: almost all Finland comments are viewers adding their own "plot twist" or correcting us (Swedish is official in Finland,
+Iceland should count, Nordic cross). Corrections + national identity = comments.
+
+GeoGlobeTales engagement (likes/views, comments): top hits get 2–3% likes. Comment-heavy ones invite a personal take or an
+identity argument: 27-year walk 33K comments, US population line 12K, Darien Gap 11K. Recent best comment rate: "Why Time Zones Got
+So Weird – Canada vs USA" (1.9K comments on 2.8M) and "Is the UK a Country?" (864 on 1.7M). => US-vs-Canada and identity topics.
+Pick for today: "Why Canada Is SOUTH of Detroit" (US vs Canada + correction + 3 twists).
