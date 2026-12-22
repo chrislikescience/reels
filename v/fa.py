@@ -6,7 +6,7 @@ from vo import sentences
 from wordsync import say_num
 from pocketsphinx import Decoder
 vid = sys.argv[1]; files = sys.argv[2:]; SR = 48000; GAP = .5
-EXTRA = {'åland': 'OW L AA N D', 'faroe': 'F EH R OW', 'distantly': 'D IH S T AH N T L IY', 'speedrun': 'S P IY D R AH N'}
+EXTRA = {'åland': 'OW L AA N D', 'faroe': 'F EH R OW', 'distantly': 'D IH S T AH N T L IY', 'speedrun': 'S P IY D R AH N', 'pelee': 'P IY L IY'}
 L = sentences(vid)
 
 def tokens(word):
@@ -41,6 +41,10 @@ for ci, f in enumerate(files):
         for tk in tokens(w): seq.append((k, tk))
     dec = Decoder(samprate=16000, loglevel='ERROR', beam=1e-100, wbeam=1e-80, pbeam=1e-100)
     for wd, ph in EXTRA.items(): dec.add_word(wd, ph, True)
+    G2P = {'a':'AE','b':'B','c':'K','d':'D','e':'EH','f':'F','g':'G','h':'HH','i':'IH','j':'JH','k':'K','l':'L','m':'M','n':'N','o':'AA','p':'P','q':'K','r':'R','s':'S','t':'T','u':'AH','v':'V','w':'W','x':'K S','y':'Y','z':'Z'}
+    for _, tk in seq:  # crude fallback so an unknown name never breaks alignment
+        if dec.lookup_word(tk) is None:
+            ph = ' '.join(G2P[ch] for ch in tk if ch in G2P) or 'AH'; dec.add_word(tk, ph, True); print('added OOV', tk, ph)
     a16 = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-ar', '16000', '-f', 's16le', '-'], input=a.tobytes(), capture_output=True, check=True).stdout
     dec.set_align_text(' '.join(tk for _, tk in seq))
     dec.start_utt(); dec.process_raw(a16, full_utt=True); dec.end_utt()
