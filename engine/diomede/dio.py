@@ -128,12 +128,22 @@ def ice_curtain(c, cam, t, t0):
         yy = (i * 97 + t * 160) % H; xx = x + math.sin(i * 7.3 + t) * 60 * k
         c.arc(xx, yy, 4, 0, 6.3); c.set_source_rgba(1, 1, 1, .8 * k); c.fill()
 # ================= SCENES =================
-def sc_open(t):  # 0 - 3.3: village, kid looking at the far island
-    z = 1.08 + .05 * t; fr = render_plate('littlebg', zoom=z, cx=.5, cy=.46 - .01 * t); s, c = cairo_on(fr)
-    snow(c, t, n=70, a=.7, speed=.6)
-    draw_sprite(c, 'kid', W * .36, H * .9, 640, bob=.4, t=t)
-    tt = wt('s0', 'tomorrow'); binocular_glow(c, W * .62, H * .3, t, eo((t - tt + .15) / .4))
-    return finish(fr, warm=.02)
+def sc_open(t):  # 0 - 3.3: our own map — dive from the strait onto the two islands, Big one glows "TOMORROW"
+    tt = wt('s0', 'tomorrow'); ta = wt('s0', 'america')
+    cam = ckeys(t, [(0, (191.0, 65.5, 170.)), (1.9, (191.012, 65.772, 2300.)), (2.9, (191.012, 65.772, 2450.)), (3.3, (LITD[0], LITD[1] - .005, 5200.))])
+    fr, s, c = mapframe(cam)
+    if cam[2] < 900:
+        region(c, cam, ALASKA, BLUE, a=.85, lift=.3); region(c, cam, CHUK, '#b8a47a', a=.6, lift=.2)
+    else:
+        region(c, cam, isl(RC['Russia'], BIGD[0]), '#b8a47a', a=1., lift=.3)
+        region(c, cam, isl(RC['United States of America'], LITD[0]), BLUE, a=eo((t - 1.0) / .4), lift=.5)
+    xl, yl = S(cam, *LITD); xb, yb = S(cam, *BIGD)
+    pr = (t * 1.3) % 1
+    c.arc(xl, yl, 20 + 70 * pr, 0, 6.3); c.set_source_rgba(1, 1, 1, .9 * (1 - pr)); c.set_line_width(6); c.stroke()
+    if cam[2] > 900:
+        pin(c, xl, yl - 30, BLUE, pop(t, ta - .3)); flag_us(c, xl + 110, yl - 150, 96, pop(t, ta - .1))
+    binocular_glow(c, xb, yb - 60, t, eo((t - tt + .15) / .4))
+    return finish(fr)
 def sc_where(t):  # 3.3 - 9.5
     t0 = 3.3; ta, tj, tb, tr = wt('s1', 'alaska'), wt('s1', 'just'), wt('s1', 'big'), wt('s1', 'russia')
     cam = ckeys(t, [(t0, (LITD[0], LITD[1] - .005, 5200.)), (ta - .25, (LITD[0], LITD[1] - .01, 4300.)), (ta + .55, (199., 64.6, 300.)),
@@ -321,7 +331,7 @@ def sc_end(t):  # 58.35 - END: eighty Americans looking at Tomorrow
     if t > te - .1: banner(c, f'~{n} people', W / 2, H * .62, pop(t, te - .1), col=BLUE, size=60)
     binocular_glow(c, W * .62, H * .3, t, eo((t - tt + .1) / .4))
     return finish(fr, warm=.02)
-TL = [(0.0, sc_open, None), (3.3, sc_where, 'zoomin'), (9.5, sc_line, 'zoomout'), (15.9, sc_names, 'whip'), (19.4, sc_hours, 'whip'),
+TL = [(0.0, sc_open, None), (3.3, sc_where, None), (9.5, sc_line, 'zoomout'), (15.9, sc_names, 'whip'), (19.4, sc_hours, 'whip'),
       (25.7, sc_families, 'whip'), (29.9, sc_sled, 'whip'), (32.5, sc_1948, 'whip'), (39.75, sc_swim, 'zoomin'), (43.0, sc_cross, 'whip'),
       (50.0, sc_toast, 'whip'), (53.65, sc_today, 'whip'), (58.35, sc_end, 'flash')]
 TD = .3
