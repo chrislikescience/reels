@@ -63,3 +63,17 @@ Louisiana Purchase (19M, 101 s), Chile (36M, 81 s), Meat names (9.5M, 63 s), Nau
 4. Motion engine (Python + OpenCV + cairo, 1080×1920, 30 fps): layered 2.5D scenes with parallax camera, eased moves, motion blur on fast moves, depth of field, contact shadows, character idle bob/turn/pop-in with squash, noodle arms, speech/thought bubbles, route lines and glowing rivers, crowds, particles (dust, money, feathers), stamps, measurement lines, magnifier, split screens, transitions listed above, colour grade + vignette + light grain.
 5. QC per scene: render the scene's key frames next to the closest reference frame; check the checklist (layers, detail, motion, does it say the line with the sound off). Redo before moving on.
 6. Full render, sound mix, then send to you. Nothing is posted until you approve it.
+
+## 4. Owner rules (Dec 25, 2026) — override anything above
+- Generated images are ONLY for humanoid characters (and small props), cut out and placed ON our own map / setting. Never a full-screen generated scene, never a generated image covering the whole frame.
+- Open on the globe: satellite Earth view diving in from space (reference: GeoGlobeTales "Why Denmark Owns Greenland", oTTBp0g4eXw — satellite Europe → Denmark highlight → line to Greenland). Parchment map after that is fine; the globe look doesn't have to last the whole video.
+- Countries/regions can become characters: draw a face (eyes, brows, mouth) on the country shape itself, in the engine.
+- Character dialogue: short spoken lines from characters ("Let's call it Greenland. Why? Marketing.") in a second voice — the gag beats are what GeoGlobeTales scripts have and ours don't.
+- Voice: the Fish "explainer" voice (only if Fish credits cover the script; otherwise stop and tell the owner).
+
+## 5. Comments — what got them (our data, Dec 15–25)
+- Finland (13 IG + 4 YT): identity pushback and additions from people in the region ("I'm Swedish myself", "Another plot twist: Swedish is official"), a question (flag), neighbour jokes ("Danish sounds like drowning"), objections ("Iceland should be included").
+- Arizona: opinion on a hot topic ("Daylight saving is stupid").
+- Christmas: corrections/alternatives (Armenian Jan 6, German Epiphany gifts), plus "Bs".
+- Michigan, Detroit, Diomede: none.
+Levers: topics where a large group has an identity stake + a claim they'll want to correct or extend; neighbour rivalry jokes between country characters; end on a debatable verdict instead of a closed fact; pin a question comment; reply to every comment within hours (Finland replies drew follow-ups).
