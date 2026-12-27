@@ -2,52 +2,73 @@
  "rules": "See research/VIRAL_RESEARCH.md. Take the first topic with status 'todo'. Verify every fact from at least 2 reliable sources before writing. Mark it 'done' with date and links after posting. Research runs re-rank and add topics.",
  "topics": [
   {
+   "slug": "turkey_two_continents",
+   "title": "Is Turkey in Europe or Asia?",
+   "angle": "confusion fixer: Bosporus line through Istanbul",
+   "format": "difference between",
+   "status": "todo"
+  },
+  {
+   "slug": "belgium_language_line",
+   "title": "The Invisible Line That Splits Belgium in Two",
+   "angle": "identity + invisible line: the 1962 language border (Dutch-speaking Flanders north, French-speaking Wallonia south), Brussels a bilingual island inside Flanders, plus a small German-speaking area in the east. Twists: Brussels is mostly French-speaking but sits in Flanders; Belgium has 3 official languages. Characters: Flanders vs Wallonia bickering, Brussels stuck in the middle.",
+   "format": "invisible line + identity",
+   "sources": [
+    "https://www.canonvanvlaanderen.be/en/events/the-establishment-of-the-language-border/",
+    "https://www.ucl.ac.uk/dutchstudies/an/SP_LINKS_UCL_POPUP/SPs_english/brussels/eiland.html"
+   ],
+   "status": "todo"
+  },
+  {
+   "slug": "switzerland_languages",
+   "title": "Why Switzerland Has 4 Languages",
+   "angle": "identity + map fill, follow-up to the Austria reel (Switzerland character returns: 'Leave me out of this'). German ~62%, French ~23%, Italian ~8%, Romansh ~0.5%; the Röstigraben line. Twist: Romansh is a national language spoken by about 1 in 200.",
+   "format": "difference between + map fill",
+   "sources": [
+    "https://www.eda.admin.ch/aboutswitzerland/en/home/gesellschaft/sprachen.html",
+    "https://en.wikipedia.org/wiki/Languages_of_Switzerland"
+   ],
+   "status": "todo"
+  },
+  {
+   "slug": "spain_wrong_timezone",
+   "title": "Why Spain Is in the Wrong Time Zone",
+   "angle": "correction + invisible line: most of Spain is west of Greenwich but uses Central European Time; Franco moved clocks forward in 1940 to match Germany and never moved them back. Twist: sunset after 10 pm in Galicia in summer; Spaniards' late dinners partly follow the sun, not the clock; the Canary Islands use UK time.",
+   "format": "correction + invisible line",
+   "sources": [
+    "https://www.npr.org/sections/parallels/2013/11/30/244995264/spains-been-in-the-wrong-time-zone-for-seven-decades",
+    "https://www.timeanddate.com/news/time/spain-time-zone-change.html"
+   ],
+   "note": "check GeoGlobeTales 'Why Time Zones Look So Strange' does not already cover Spain",
+   "status": "todo"
+  },
+  {
+   "slug": "alaska_east_west",
+   "title": "The Most EASTERN Point of the USA Is in Alaska",
+   "angle": "correction + invisible line (180th meridian): Alaska is the northernmost, westernmost (Cape Wrangell, Attu) and, by longitude, easternmost state (Semisopochnoi Island at about 179°46'E, just past the 180° line). Twist: still in the western hemisphere's time zones.",
+   "format": "correction + invisible line (US)",
+   "sources": [
+    "https://www.mentalfloss.com/article/567342/why-alaska-is-americas-easternmost-point",
+    "https://www.worldatlas.com/articles/the-easternmost-point-in-north-america-is-actually-west-of-alaska.html"
+   ],
+   "status": "todo"
+  },
+  {
+   "slug": "drive_left_map",
+   "title": "Which Countries Drive on the LEFT?",
+   "angle": "rising GeoGlobeTales format (Christmas Map): 'which countries' world map fill. About a third of people / ~75 countries drive on the left, mostly ex-British Empire plus Japan; twists: Sweden switched overnight in 1967 (Dagen H), Napoleon spread right-hand driving across Europe, US Virgin Islands drive on the left. Props: steering wheels drop on each country.",
+   "format": "map fill + identity",
+   "sources": [
+    "https://www.worldstandards.eu/cars/driving-on-the-left/",
+    "https://www.mentalfloss.com/article/22735/how-do-countries-choose-which-side-they-drive"
+   ],
+   "status": "todo"
+  },
+  {
    "slug": "reno_la",
    "title": "Why Reno Is WEST of Los Angeles",
    "angle": "correction: California coast slants, so Reno NV is west of LA",
    "format": "correction + line",
-   "status": "todo"
-  },
-  {
-   "slug": "bootheel",
-   "title": "Why Missouri Has a Bootheel",
-   "angle": "why does Missouri have it and not Arkansas (panhandle format)",
-   "format": "panhandle",
-   "status": "todo"
-  },
-  {
-   "slug": "twelve_mile_circle",
-   "title": "Why Delaware Has a Perfect Circle Border",
-   "angle": "shape oddity: the Twelve-Mile Circle around New Castle",
-   "format": "strange border/shape",
-   "status": "todo"
-  },
-  {
-   "slug": "kentucky_bend",
-   "title": "The Piece of Kentucky You Can't Drive To From Kentucky",
-   "angle": "exclave: Kentucky Bend in the Mississippi",
-   "format": "strange border",
-   "status": "todo"
-  },
-  {
-   "slug": "lesotho",
-   "title": "The Country Completely Inside Another Country",
-   "angle": "enclave: Lesotho inside South Africa, highest low point",
-   "format": "strange border",
-   "status": "todo"
-  },
-  {
-   "slug": "michigan_up",
-   "title": "Why Michigan Is Two Pieces",
-   "angle": "Toledo War: Michigan lost Toledo, got the Upper Peninsula",
-   "format": "why X has it and not Y",
-   "status": "todo"
-  },
-  {
-   "slug": "panama_direction",
-   "title": "Why the Panama Canal Goes the 'Wrong' Way",
-   "angle": "correction: Atlantic end is west of the Pacific end",
-   "format": "correction + route",
    "status": "todo"
   },
   {
@@ -65,23 +86,27 @@
    "status": "todo"
   },
   {
-   "slug": "turkey_two_continents",
-   "title": "Is Turkey in Europe or Asia?",
-   "angle": "confusion fixer: Bosporus line through Istanbul",
+   "slug": "kansas_city",
+   "title": "Why Kansas City Is Mostly in Missouri",
+   "angle": "confusion fixer: two Kansas Cities, the bigger one is in Missouri",
    "format": "difference between",
    "status": "todo"
   },
   {
-   "slug": "australia_moon",
-   "title": "Australia Is Wider Than the Moon",
-   "angle": "size correction with overlay",
-   "format": "superlative/size",
+   "slug": "liechtenstein_double_landlocked",
+   "title": "The Only 2 Countries Where You Must Cross 2 Borders to Reach the Sea",
+   "angle": "strange border: doubly landlocked countries, Liechtenstein and Uzbekistan. Twist: Uzbekistan borders the shrinking Aral Sea, which doesn't count; Liechtenstein became doubly landlocked when Austria lost its coast after WWI.",
+   "format": "strange border",
+   "sources": [
+    "https://www.worldatlas.com/articles/doubly-landlocked-countries.html",
+    "https://www.guinnessworldrecords.com/world-records/largest-double-landlocked-country"
+   ],
    "status": "todo"
   },
   {
-   "slug": "derby_line",
-   "title": "The Library Split Between the USA and Canada",
-   "angle": "border line through a building (Haskell library)",
+   "slug": "lesotho",
+   "title": "The Country Completely Inside Another Country",
+   "angle": "enclave: Lesotho inside South Africa, highest low point",
    "format": "strange border",
    "status": "todo"
   },
@@ -93,10 +118,45 @@
    "status": "todo"
   },
   {
-   "slug": "kansas_city",
-   "title": "Why Kansas City Is Mostly in Missouri",
-   "angle": "confusion fixer: two Kansas Cities, the bigger one is in Missouri",
-   "format": "difference between",
+   "slug": "bootheel",
+   "title": "Why Missouri Has a Bootheel",
+   "angle": "why does Missouri have it and not Arkansas (panhandle format)",
+   "format": "panhandle",
+   "status": "todo"
+  },
+  {
+   "slug": "panama_direction",
+   "title": "Why the Panama Canal Goes the 'Wrong' Way",
+   "angle": "correction: Atlantic end is west of the Pacific end",
+   "format": "correction + route",
+   "status": "todo"
+  },
+  {
+   "slug": "twelve_mile_circle",
+   "title": "Why Delaware Has a Perfect Circle Border",
+   "angle": "shape oddity: the Twelve-Mile Circle around New Castle",
+   "format": "strange border/shape",
+   "status": "todo"
+  },
+  {
+   "slug": "australia_moon",
+   "title": "Australia Is Wider Than the Moon",
+   "angle": "size correction with overlay",
+   "format": "superlative/size",
+   "status": "todo"
+  },
+  {
+   "slug": "kentucky_bend",
+   "title": "The Piece of Kentucky You Can't Drive To From Kentucky",
+   "angle": "exclave: Kentucky Bend in the Mississippi",
+   "format": "strange border",
+   "status": "todo"
+  },
+  {
+   "slug": "derby_line",
+   "title": "The Library Split Between the USA and Canada",
+   "angle": "border line through a building (Haskell library)",
+   "format": "strange border",
    "status": "todo"
   }
  ],
@@ -126,6 +186,22 @@
     "https://en.wikipedia.org/wiki/Middle_Island_(Lake_Erie)",
     "https://en.wikipedia.org/wiki/Point_Pelee_National_Park"
    ]
+  },
+  {
+   "slug": "michigan_up",
+   "title": "Why Michigan Is Split in Two (Toledo War)",
+   "posted": "2026-12-23"
+  },
+  {
+   "slug": "diomede",
+   "title": "From This American Island You Can See Tomorrow",
+   "posted": "2026-12-24"
+  },
+  {
+   "slug": "austria_germany",
+   "title": "Austria Speaks German… So Why Isn't It Germany?",
+   "posted": "2026-12-26"
   }
- ]
+ ],
+ "ranking_note": "Re-ranked 2026-12-27 from our own numbers: identity/culture corrections with a big group who cares (Finland, Christmas, Austria) beat our US oddities (Arizona, Detroit, Michigan, Diomede = our 4 worst). US topics stay but below identity ones; keep reels 35-45 s with country characters. Seasonal map fills (Christmas) get shared: plan Old New Year (Jan 13-14) and Lunar New Year (Feb 6, 2027) ahead."
 }

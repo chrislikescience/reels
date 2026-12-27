@@ -67,6 +67,25 @@ typically has 4–8 of these breakaways. The camera never stops moving in either
   -> ranked board; "5 billion people" -> people icons multiply on the number.
 - So: when planning, mark the keyword in every sentence and start that sentence's visual 0.1–0.2 s before it.
 
+## Devices added 2026-12-27 (from Christmas Map 2.6M and Dingo Fence 5.4M frame studies)
+- **Prop rain onto country characters** – every country has a face; on the keyword one prop (Santa hats) drops onto all of them at
+  once with a bounce, then they look up at it. Same prop later drops onto a single number or country ("154", Japan). (Christmas Map 1.4 s)
+- **Line-wipe transition** – a thin white vertical line sweeps across the frame; everything on one side changes (characters → plain map).
+- **Badge counter with arrow** – globe/flag icon + big number in the centre ("195"), arrow grows to a second yellow number that ticks up
+  ("→ 137 … 154").
+- **Category medallions** – glowing round icons (religion symbols, etc.) pop one per spoken word, then fly onto their regions.
+- **Prop on map for dates** – tear-off calendar page ("25 DEC", "7 JAN") dropped onto the country; two side by side with hand-lettered
+  labels for a comparison.
+- **Object swap gag** – an object on the map is replaced by a funnier one on the punchline (roast turkey → KFC bucket on Japan).
+- **Upside-down map opener** – show the place upside down on "Look at X", rotate 180° on "Okay, that's better". A joke in the first 4 s.
+- **Magnifier search** – photo hand holding a magnifying glass sweeps the map; the lens shows a close-up (satellite detail or a small
+  cartoon gag), "Nope… not there… there it is", then push through the lens to full screen.
+- **Hand-written label + arrow** – white marker-style word and arrow scribbled onto a satellite close-up or board ("Fence", "Dingo").
+- **Distance transplant** – split screen with a white divider: the same glowing line copied onto a familiar region (fence length =
+  London → New York).
+- **Stat gags on the board** – animal on a treadmill with "59 km/h"; animal next to pet dogs with a weight tag.
+- **Icon fill per side of a line** – small icons (sheep / dingoes) multiply to fill each side of a border to show what it separates.
+
 ## Camera angle (user rule)
 - Camera is FLAT by default (tilt <= ~20). A tilted shot is only an occasional transition, never the intro.
 
@@ -74,4 +93,6 @@ typically has 4–8 of these breakaways. The camera never stops moving in either
 Only use visual devices that appear in their reels (map fills, terrain names, tilted shots, crash zoom, cloud,
 slanted split panels, yellow-divider split, blueprint board + objects/counters, spotlight cutout + counter,
 cross-section, paper diagram, tilted map card, photo/recreation scenes, sepia film strip, Earth-on-starfield,
-dashed lines with travelling objects, portrait cutouts, weather/fx overlays). No invented scene types.
+dashed lines with travelling objects, portrait cutouts, weather/fx overlays, plus the 2026-12-27 devices above: prop rain,
+line wipe, badge counter, medallions, calendar props, object swap, upside-down opener, magnifier, hand-written labels, distance
+transplant, stat gags, icon fill). No invented scene types.
