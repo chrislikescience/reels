@@ -2,13 +2,6 @@
  "rules": "See research/VIRAL_RESEARCH.md. Take the first topic with status 'todo'. Verify every fact from at least 2 reliable sources before writing. Mark it 'done' with date and links after posting. Research runs re-rank and add topics.",
  "topics": [
   {
-   "slug": "turkey_two_continents",
-   "title": "Is Turkey in Europe or Asia?",
-   "angle": "confusion fixer: Bosporus line through Istanbul",
-   "format": "difference between",
-   "status": "todo"
-  },
-  {
    "slug": "belgium_language_line",
    "title": "The Invisible Line That Splits Belgium in Two",
    "angle": "identity + invisible line: the 1962 language border (Dutch-speaking Flanders north, French-speaking Wallonia south), Brussels a bilingual island inside Flanders, plus a small German-speaking area in the east. Twists: Brussels is mostly French-speaking but sits in Flanders; Belgium has 3 official languages. Characters: Flanders vs Wallonia bickering, Brussels stuck in the middle.",
@@ -201,6 +194,26 @@
    "slug": "austria_germany",
    "title": "Austria Speaks German… So Why Isn't It Germany?",
    "posted": "2026-12-26"
+  },
+  {
+   "slug": "turkey_two_continents",
+   "title": "Is Turkey in Europe or Asia?",
+   "angle": "confusion fixer: Bosporus line through Istanbul",
+   "format": "difference between",
+   "status": "done",
+   "date": "2026-12-28",
+   "yt": "bJSlaFwpNRs",
+   "ig": "pending (posts ~18:00 ET)",
+   "length_s": 31,
+   "sources": [
+    "https://en.wikipedia.org/wiki/East_Thrace",
+    "https://www.aljazeera.com/news/2004/10/6/a-tale-of-two-continents",
+    "https://www.uefa.com/nationalassociations/tur/",
+    "https://en.wikipedia.org/wiki/Turkish_Football_Federation",
+    "https://www.dailysabah.com/turkiye/istanbul/istanbul-ferries-carry-commuters-stories-across-continents",
+    "https://www.arabnews.pk/middle-east/istanbuls-ferries-a-beloved-link-between-two-continents-2613510"
+   ],
+   "note": "Council of Europe year dropped: sources disagree (1949 vs 13 April 1950)."
   }
  ],
  "ranking_note": "Re-ranked 2026-12-27 from our own numbers: identity/culture corrections with a big group who cares (Finland, Christmas, Austria) beat our US oddities (Arizona, Detroit, Michigan, Diomede = our 4 worst). US topics stay but below identity ones; keep reels 35-45 s with country characters. Seasonal map fills (Christmas) get shared: plan Old New Year (Jan 13-14) and Lunar New Year (Feb 6, 2027) ahead."

@@ -4,3 +4,4 @@
 2026-12-20 arizona IG 18149522596597721 (+duplicate 18049644842835988) YT Ujuts3CnviU
 2026-12-21 xmas IG 18195021190410223 YT GFajKAEeAVc
 2026-12-22 detroit_canada SCHEDULED for 18:00 ET (YouTube publish_at + Instagram one-off task). Scheduled daily run: STOP, already handled today.
+2026-12-28 turkey YT bJSlaFwpNRs (private, publishes 18:00 ET) IG pending 18:00 ET; Fish credits left 6296
