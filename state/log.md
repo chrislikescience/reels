@@ -5,4 +5,4 @@
 2026-12-21 xmas IG 18195021190410223 YT GFajKAEeAVc
 2026-12-22 detroit_canada SCHEDULED for 18:00 ET (YouTube publish_at + Instagram one-off task). Scheduled daily run: STOP, already handled today.
 2026-12-28 turkey IG 17963212620319876 YT bJSlaFwpNRs (scheduled public 18:00 ET); Fish credits left 6296
-2026-12-29 belgium YT fCQGpFXy_j4 (scheduled public 18:00 ET); IG pending 18:00 ET; Fish credits left 5840
+2026-12-29 belgium IG 18097439207223491 YT fCQGpFXy_j4 (scheduled public 18:00 ET); Fish credits left 5840
