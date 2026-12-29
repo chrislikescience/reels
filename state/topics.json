@@ -2,17 +2,6 @@
  "rules": "See research/VIRAL_RESEARCH.md. Take the first topic with status 'todo'. Verify every fact from at least 2 reliable sources before writing. Mark it 'done' with date and links after posting. Research runs re-rank and add topics.",
  "topics": [
   {
-   "slug": "belgium_language_line",
-   "title": "The Invisible Line That Splits Belgium in Two",
-   "angle": "identity + invisible line: the 1962 language border (Dutch-speaking Flanders north, French-speaking Wallonia south), Brussels a bilingual island inside Flanders, plus a small German-speaking area in the east. Twists: Brussels is mostly French-speaking but sits in Flanders; Belgium has 3 official languages. Characters: Flanders vs Wallonia bickering, Brussels stuck in the middle.",
-   "format": "invisible line + identity",
-   "sources": [
-    "https://www.canonvanvlaanderen.be/en/events/the-establishment-of-the-language-border/",
-    "https://www.ucl.ac.uk/dutchstudies/an/SP_LINKS_UCL_POPUP/SPs_english/brussels/eiland.html"
-   ],
-   "status": "todo"
-  },
-  {
    "slug": "switzerland_languages",
    "title": "Why Switzerland Has 4 Languages",
    "angle": "identity + map fill, follow-up to the Austria reel (Switzerland character returns: 'Leave me out of this'). German ~62%, French ~23%, Italian ~8%, Romansh ~0.5%; the Röstigraben line. Twist: Romansh is a national language spoken by about 1 in 200.",
@@ -214,6 +203,25 @@
     "https://www.arabnews.pk/middle-east/istanbuls-ferries-a-beloved-link-between-two-continents-2613510"
    ],
    "note": "Council of Europe year dropped: sources disagree (1949 vs 13 April 1950)."
+  },
+  {
+   "slug": "belgium_language_line",
+   "title": "The Invisible Line That Splits Belgium in Two",
+   "angle": "identity + invisible line: the 1962 language border (Dutch-speaking Flanders north, French-speaking Wallonia south), Brussels a bilingual island inside Flanders, plus a small German-speaking area in the east. Twists: Brussels is mostly French-speaking but sits in Flanders; Belgium has 3 official languages. Characters: Flanders vs Wallonia bickering, Brussels stuck in the middle.",
+   "format": "invisible line + identity",
+   "sources": [
+    "https://www.canonvanvlaanderen.be/en/events/the-establishment-of-the-language-border/",
+    "https://www.ucl.ac.uk/dutchstudies/an/SP_LINKS_UCL_POPUP/SPs_english/brussels/eiland.html",
+    "https://www.brusselstimes.com/opinion/36739/brussels-bilingual-brussels-francophone-both-and-neither/",
+    "https://www.brusselstimes.com/belgium/367229/untangling-belgium-the-history-of-the-german-speaking-community/",
+    "https://eurydice.eacea.ec.europa.eu/eurypedia/belgium-german-speaking-community/historical-development"
+   ],
+   "status": "done",
+   "date": "2026-12-29",
+   "yt": "fCQGpFXy_j4",
+   "ig": "pending (posting ~18:00 ET)",
+   "length_s": 33,
+   "note": "German-speaking area drawn approximately (Liege province east strip). Character refs: Gemini chat 'Austrian Character Generation' holds the two style reference images; they are not in the repo."
   }
  ],
  "ranking_note": "Re-ranked 2026-12-27 from our own numbers: identity/culture corrections with a big group who cares (Finland, Christmas, Austria) beat our US oddities (Arizona, Detroit, Michigan, Diomede = our 4 worst). US topics stay but below identity ones; keep reels 35-45 s with country characters. Seasonal map fills (Christmas) get shared: plan Old New Year (Jan 13-14) and Lunar New Year (Feb 6, 2027) ahead."
