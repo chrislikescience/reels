@@ -21,3 +21,4 @@ For each day: views at ~20 h on both platforms, average watch time, skip rate, c
 - holland_vs_netherlands: they have it at 9.7M. Only do it with a clearly different angle; otherwise move it down.
 - Best sequel idea of our own: Finland isn't Scandinavian (25K) -> another "not what you think it is" identity question.
 - Log for every video: length, big moves per 10 s, average watch time, views after 24 h and 72 h.
+- Dec 31, 1:13 AM: owner said "start tomorrow". The full Samoa reel is built in engine/samoa_full (README there). Today's run: finish THAT one (real voice, check, render, post). Don't start a new design.

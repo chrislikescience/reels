@@ -1,0 +1,36 @@
+"""voice + sound effects on the words + quiet music bed (5% of the voice)"""
+import os, sys, json, subprocess, numpy as np, soundfile as sf
+from scipy.signal import butter, sosfilt, resample_poly
+import reel as R
+w, T0 = R.w, R.T0; SR = 44100; N = int(R.END * SR) + 1; r = np.random.default_rng(1); X = np.zeros((N, 2))
+bp = lambda x, a, b: sosfilt(butter(2, [a, b], 'band', fs=SR, output='sos'), x); e = lambda d: np.arange(int(d * SR)) / SR; nz = lambda x: x / (np.abs(x).max() + 1e-9)
+def put(x, t, g, p=0.):
+    i = max(0, int(t * SR)); x = x[:max(0, N - i)]; X[i:i + len(x), 0] += x * g * np.sqrt(1 - p); X[i:i + len(x), 1] += x * g * np.sqrt(1 + p)
+def cut(t): a = e(.34); put(nz(bp(r.standard_normal(len(a)), 500, 5200) * (a / .34) ** 3), t - .34, .42, -.3); b = e(.7); put(nz(bp(r.standard_normal(len(b)), 120, 1500) * np.exp(-b * 7)), t, .35, .2); put(np.sin(2 * np.pi * (52 * b + 5 * (1 - np.exp(-b * 16)))) * np.exp(-b * 6), t, .5)
+def pop(t, f=520, g=.24, p=0.): a = e(.13); put(np.sin(2 * np.pi * (f * a + f * 2.2 * a * a)) * np.exp(-a * 32), t, g, p)
+def rip(t, d=.6, g=.5): a = e(d); am = (r.random(len(a) // 260 + 2) > .35).repeat(260)[:len(a)] * .8 + .2; put(nz(bp(r.standard_normal(len(a)), 1800, 9000) * am * np.linspace(.4, 1, len(a))), t, g)
+def flick(t, g=.3): rip(t, .16, g)
+def thud(t, g=.6): a = e(.3); put(np.sin(2 * np.pi * (95 * a - 60 * a * a)) * np.exp(-a * 15), t, g); put(nz(bp(r.standard_normal(len(a)), 300, 3000) * np.exp(-a * 60)), t, g * .5)
+def chime(t, g=.10, fs=(660, 990, 1320)): a = e(1.3); put(nz(sum(np.sin(2 * np.pi * f * a) for f in fs) * np.exp(-a * 3)), t, g)
+def buzz(t, g=.16): a = e(.28); put(np.sign(np.sin(2 * np.pi * 116 * a)) * np.exp(-a * 6), t, g)
+def boom(t, p): a = e(.9); put(nz(bp(r.standard_normal(len(a)), 60, 900) * np.exp(-a * 8)), t, .28, p); put(nz(bp(r.standard_normal(len(a)), 3000, 9000) * (r.random(len(a)) > .985) * np.exp(-a * 3)), t + .08, .10, p)
+for k in R.CUTS: cut(k.t)
+pop(.12, 420); pop(.55, 640); pop(w('s0', 'thursday') - .25, 420); a = e(1.2); put(nz(np.sin(2 * np.pi * 4300 * a) * (np.sin(2 * np.pi * 11 * a) > .2) * np.sin(np.pi * a / 1.2)), w('s0', 'sleep') - .1, .035, .4); flick(w('s0', 'saturday') - .2, .4); chime(w('s0', 'woke'), .12, (523, 784, 1046))
+thud(w('s1', 'never') - .05, .8); rip(R.tG - .62, .55, .5); pop(w('s1', 'december') - .1, 700); thud(w('s1', 'nothing') - .05, .5); buzz(w('s1', 'exist') - .1)
+pop(w('s2', 'samoa'), 560); pop(w('s2', 'day'), 380); thud(w('s2', 'deleted'), 1.); buzz(w('s2', 'deleted') + .05, .10)
+a = e(.6); put(nz(bp(r.standard_normal(len(a)), 700, 6000) * np.sin(np.pi * a / .6) ** 2), R.tE + .15, .22); pop(w('s3', 'today'), 430, .24, .4); pop(w('s3', 'tomorrow'), 560, .24, -.4); buzz(w('s4', 'stuck'), .2)
+for s, p in (('australia', -.4), ('new', 0)): a = e(.5); put(np.sin(2 * np.pi * (300 * a + 500 * a * a)) * np.sin(np.pi * a / .5), w('s4', s) - .2, .10, p); pop(w('s4', s) + .25, 620, .22, p)
+for i in range(7): pop(R.tW + .1 + .05 * i, 360 + 40 * i, .13)
+pop(w('s5', 'friday') - .1, 480, .26, -.4); pop(w('s5', 'saturday') - .1, 520, .26, .4); buzz(w('s5', 'saturday') + .2, .2); pop(w('s5', 'sunday') - .1, 480, .26, -.4); pop(w('s5', 'back') - .1, 520, .26, .4); buzz(w('s5', 'back') + .15, .2)
+a = e(.8); put(np.sin(2 * np.pi * (620 * a - 330 * a * a)) * np.exp(-a * 2.2), w('s6', 'two'), .15); thud(w('s6', 'two') + .55, .6)
+a = e(.6); put(nz(bp(r.standard_normal(len(a)), 700, 6000) * np.sin(np.pi * a / .6) ** 2), R.tj - .05, .45); put(np.sin(2 * np.pi * (180 * a + 260 * a * a)) * np.exp(-a * 4), R.tj, .3); thud(R.tj + .5, .9); chime(R.tj + .1, .10)
+d = max(.4, R.t92 - w('s8', 'samoa')); a = e(d); put(nz(bp(r.standard_normal(len(a)), 900, 5000) * (.4 + .6 * (np.sin(2 * np.pi * (9 + 5 * a) * a) > 0)) * np.sin(np.pi * a / d) ** .5), w('s8', 'samoa'), .17); thud(R.t92, .7)
+a = e(1.6); put(nz(bp(r.standard_normal(len(a)), 200, 1400) * np.sin(np.pi * a / 1.6) ** 2), w('s9', 'american'), .16, .5); pop(w('s9', 'american'), 400, .2, .5); a = e(.6); put(np.sin(2 * np.pi * (420 * a - 260 * a * a)) * np.exp(-a * 4), R.tj2, .25); thud(R.tj2 + .5, .8)
+flick(w('s9', 'twice') - .06, .45); pop(w('s9', 'twice') + .1, 700, .3)
+for f0, x, *_ in R.FW: boom(f0, (x / 1080 - .5) * .9)
+flick(w('s11', 'borrowed') - .05, .35); d = w('s11', 'gave') - w('s11', '119') + .1; a = e(d); put(nz(bp(r.standard_normal(len(a)), 400, 3500) * (a / d) ** 1.2), w('s11', '119') - .05, .22)
+for k in range(12): u = k / 12; pop(w('s11', '119') + d * u, 500 + 60 * k, .07)
+thud(w('s11', 'gave') + .16, 1.); chime(w('s11', 'gave') + .16, .20, (523, 659, 784, 1046)); X = np.tanh(X)
+v, sr = sf.read('vo.wav'); v = v if v.ndim == 1 else v.mean(1); g = np.gcd(sr, SR); v = resample_poly(v, SR // g, sr // g); v = v / np.sqrt(np.mean(v[np.abs(v) > .02] ** 2)) * .15; v = np.pad(v, (0, max(0, N - len(v))))[:N]
+mu = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.environ['MUSIC'], '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)[:N].copy(); mu = np.pad(mu, ((0, N - len(mu)), (0, 0))); mu[-SR:] *= np.linspace(1, 0, SR)[:, None]; mu[:int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))[:, None]; mu *= .05 * .15 / np.sqrt(np.mean(mu ** 2))
+o = v[:, None] + mu + X * .26; o = np.tanh(o * 1.1); o[-400:] *= np.linspace(1, 0, 400)[:, None]; sf.write('mix.wav', o, SR)
