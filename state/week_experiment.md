@@ -15,3 +15,9 @@ Swap a topic if yesterday's numbers point somewhere better. Verify every fact wi
 
 ## Daily log (fill in every run)
 For each day: views at ~20 h on both platforms, average watch time, skip rate, comments; what was wrong with yesterday's video (watch it again, be harsh, name one script, one transition and one visual problem); the ONE thing changed today because of it.
+
+## Dec 31 changes from the top-20 study
+- Samoa: GeoGlobeTales already did "first and last to celebrate New Year" (14.7M and 16.2M, the second includes Samoa and American Samoa 25 hours apart). Subject proven, but don't retell theirs. OUR story is the DELETED FRIDAY: open on "an entire country skipped a Friday", then why (trade with Australia and New Zealand), then the date line jumping, then what happened to people that day (only verified facts). Keep the owner-approved test visuals (globe dive, two-colour ocean, calendar). No Kiribati, no "celebrate twice".
+- holland_vs_netherlands: they have it at 9.7M. Only do it with a clearly different angle; otherwise move it down.
+- Best sequel idea of our own: Finland isn't Scandinavian (25K) -> another "not what you think it is" identity question.
+- Log for every video: length, big moves per 10 s, average watch time, views after 24 h and 72 h.

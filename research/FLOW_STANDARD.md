@@ -3,6 +3,15 @@
 # READ FIRST (owner, Dec 30, 11:35 PM). Beats every other rule here, and the daily task text where they differ.
 "The transitions, cinematography and camera movement aren't on par with geoglobe. The camera is always moving. There isn't 1 visual that the channel uses. Each video it comes up with a new one for the topic."
 
+## 0. Topic and script gate (GeoGlobeTales top-20 study, Dec 31: research/GEOGLOBE_TOP20_STUDY.md). Beats older length and character rules.
+Their flops are produced as well as their hits. The question decides. Before making anything, all must be yes:
+1. Is it the hidden reason behind something viewers ALREADY know, use or have seen? (No record lists, statistics or small-state history.)
+2. Can the puzzle be SEEN on the map within 1.5 s?
+3. Is it one mechanism, each step causing the next?
+4. Is there at least one picture that isn't a map and explains it (cutaway, machine, calendar, radar, comparison)? And one size comparison to something familiar if size matters?
+5. Does it end on the most surprising fact? BANNED: "Agree?", "Our verdict?", asking for comments in the narration.
+Characters only when a person does something; at most a third of the scenes. Length test this week: 55-70 s if the story has the steps, otherwise shorter. Never pad. At least 2 big camera moves per 10 s.
+
 ## 1. Invent the visual for THIS topic, every time
 There is no house template. Before any code, write the HERO VISUAL: one image that could only belong to this topic and that explains the idea with the sound off. Then make 3-5 different visual ideas around it.
 What they did (6 videos, every frame looked at):
