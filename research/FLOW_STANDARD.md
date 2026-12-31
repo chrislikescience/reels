@@ -1,5 +1,37 @@
 # Flow standard (Dec 30, 2026). Overrides older docs. Owner: "some of the transitions are awkward and don't really flow, and sometimes the script doesn't flow either."
 
+# READ FIRST (owner, Dec 30, 11:35 PM). Beats every other rule here, and the daily task text where they differ.
+"The transitions, cinematography and camera movement aren't on par with geoglobe. The camera is always moving. There isn't 1 visual that the channel uses. Each video it comes up with a new one for the topic."
+
+## 1. Invent the visual for THIS topic, every time
+There is no house template. Before any code, write the HERO VISUAL: one image that could only belong to this topic and that explains the idea with the sound off. Then make 3-5 different visual ideas around it.
+What they did (6 videos, every frame looked at):
+- Most snow: snow piles up ON countries with eyes; a globe wears a glowing Arctic ring; thermometer + drop = snow equation; a ruler measures it; one pull-back goes from a flag-bearer to a snow wall taller than a pagoda; wind crosses a warm red sea, becomes droplets, hits mountains, becomes snowflakes.
+- Time zones: the continent in clock-coloured stripes, meridian lines dropping from space, a huge clock whose date wheel turns, clocks swarming the map.
+- Nauru: a lone island in black, stamps, planes jammed on a runway, a bird building the island, a passport.
+- Remote island: search-and-rescue dive into empty ocean, a film strip, a family web glowing between surnames.
+- Dingo fence: magnifying glass, treadmill, blueprint, one fence reused as a ruler for London to New York.
+- El Nino: a giant desk fan blowing the ocean.
+Ours, for Samoa: the ocean itself painted in two days, a glowing date line that jumps over the island, a calendar that rips out Friday. (engine/samoa, video sent to the owner)
+Test: if the same shot would work for another topic, it isn't the hero visual. Write 5 ideas, throw away the first 2 (they're the obvious ones). Never reuse last week's hero visual. Characters and props can be anything the topic needs; mini people only if a person matters.
+Let one object carry through: the thing on screen TURNS INTO the next thing (wind to droplets to snow) instead of being replaced.
+
+## 2. Camera: it never rests, and every move has a reason (engine/flow/cine.py)
+- Between cuts: always push, pull, orbit, tilt or follow, plus small handheld drift (`drift`). Alternate directions: push, then pull, then follow. Zero frozen frames.
+- Use depth: `Ground` tilts the map 15-40 degrees with a horizon, then settles flatter. Objects stand up on it with a shadow. Globes spin while they grow.
+- Follow the action: if an arrow flies from Europe to Japan, the camera flies with it.
+- One long pull-back to reveal scale is worth more than three cuts.
+- Cut = two halves (`Cut`): the old shot ACCELERATES into the cut for the last 0.2-0.25 s, the new one arrives still moving the SAME way and brakes for about 0.6 s. Push into the subject that leads to the next idea (the island, the label, the page), never into empty map.
+- Shot length 1.5-4 s; something new lands on a key word every 1-2 s; wide, close, wide, close. Never two shots in a row at the same size and angle.
+- `worldmap.build()` makes map ground anywhere on Earth (the detailed satellite files stop at 8 S and only cover 240 W to 62 E).
+
+## 3. Voice: more emotion (owner asked Dec 30)
+Fish S2.1 Pro obeys directions in square brackets. Measured: gentle single-word tags changed nothing; strong two-word tags + punctuation + Loudness Normalization OFF raised the pitch from 125 to 158 Hz and sped it up.
+- One direction per sentence, two words: [playful, amused] [baffled, high pitch] [hushed, suspenseful] [urgent, fast] [astonished, laughing] [low, deadpan]. Change the feeling at every but/so. [long pause] before a punchline.
+- Write the emotion into the text: "...", "?!", one word in CAPS per sentence at most.
+- Tags count toward the 500-character box and the credits, and must be removed before captions and alignment.
+- Voice: "explainer" unless state/voice.txt names another one the owner picked.
+
 ## What was wrong (measured on the Turkey, Belgium and Austria reels)
 1. Every scene had its own camera, so every scene change was a position jump hidden by a sideways "whip" smear that landed on the same map. BANNED: 'whip' + np.roll between map scenes.
 2. The globe dive ignored map stretching (needs 1/cos(latitude)), so the size popped about 1.5x in one frame at ~1.3 s. The single worst jump in the reel.
