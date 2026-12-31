@@ -363,10 +363,10 @@ def sc_rise(t):  # 7.0 - 13.1: centuries of states; Austria strongest; Prussia w
     if t > ta - .1:
         k = eo((t - ta) / .45); region(c, cam, HAB, AUSTRIA, a=k, lift=.8 * k)
         x, y = S(cam, 19.6, 47.1); text(c, 'AUSTRIA', x, y, 70, '#ffffff', k, fam=SERIF, shadow=.9)
-    char_at(c, cam, 'franz', *VIENNA, 300, t, tst - .05, bob=.3)
     if t > tp - .15:
         k = eo((t - tp) / .4); region(c, cam, PRU, PRUSSIA, a=k, lift=.8 * k)
         x, y = S(cam, 18.2, 53.3); text(c, 'PRUSSIA', x, y, 70, '#ffffff', k, fam=SERIF, shadow=.9)
+    char_at(c, cam, 'franz', *VIENNA, 300, t, tst - .05, bob=.3)
     char_at(c, cam, 'bismarck', 13.4, 52.5, 300, t, tp + .2, bob=.3, flip=True)
     x, y = S(cam, 11.0, 50.9); crown(c, x, y, .95, pop(t, tg - .1), t)
     if t > tg: text(c, 'GERMANY', x, y + 80, 50, '#fff3c4', eo((t - tg) / .3), fam=SERIF, shadow=.9)
@@ -429,7 +429,7 @@ def sc_end(t):  # 28.5 - END: humans on the map bicker; Switzerland wants out
     char_at(c, cam, 'austrian', 14.6, 47.15, 430, t, t0 - .1, bob=.3, flip=True, talk=talking(t, 'AUT'))
     char_at(c, cam, 'german', 10.6, 50.6, 430, t, t0 + .05, bob=.3, talk=talking(t, 'GER'))
     if t > tw_ - .3:
-        walk = eio((t - tw_ - .6) / 1.0); char_at(c, cam, 'swiss', lerp(8.2, 6.6, walk), 46.75, 380, t, tw_ - .3, bob=.8 * (walk > 0), flip=walk > 0, talk=talking(t, 'SWI'))
+        walk = eio((t - tw_ - .6) / 1.0); char_at(c, cam, 'swiss', lerp(8.2, 7.6, walk), 46.75, 380, t, tw_ - .3, bob=.8 * (walk > 0), flip=walk > 0, talk=talking(t, 'SWI'))
     xa, ya = S(cam, 14.6, 47.15); xg, yg = S(cam, 10.6, 50.6); xs, ys = S(cam, 8.2, 46.75)
     speech(c, 'We are NOT German.', xa, ya - 450, t, lt0('s8'), lt1('s8') + .1, tail=(.2, 1))
     speech(c, 'You literally speak German.', xg + 40, yg - 450, t, lt0('s9'), lt1('s9') + .1, tail=(-.2, 1), size=42)

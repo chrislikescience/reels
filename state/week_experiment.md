@@ -4,7 +4,7 @@ Baseline before the week: median Instagram 1,436 views, median YouTube 1.4K view
 
 | Day | Topic | The one thing we're testing |
 |---|---|---|
-| Thu Dec 31 | samoa_skipped_day: the first and last places to reach New Year are next-door neighbours; Samoa jumped the date line by skipping Dec 30, 2011 | seasonal topic + continuous camera + story script |
+| Thu Dec 31 | samoa_skipped_day: the first and last places to reach New Year are next-door neighbours; Samoa jumped the date line by skipping Dec 30, 2011 | seasonal topic + new satellite look and snap transitions + story script |
 | Fri Jan 1 | spain_wrong_timezone | hook as a claim, not a question |
 | Sat Jan 2 | switzerland_languages (Switzerland returns from the Austria reel) | recurring character |
 | Sun Jan 3 | drive_left_map | world map fill |

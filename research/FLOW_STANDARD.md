@@ -8,15 +8,34 @@
 5. Captions broke mid-phrase ("Is Turkey in" / "Europe or Asia?").
 6. Scripts were fact lists: "And the capital…", "Then, in the far east…", "Then again…", "Our verdict?".
 
-## Transitions: how to do it now
-Use engine/flow (flow.py, captions.py; working example in example_austria.py).
-- ONE camera track for the whole reel: `Flow(TL, KEYS, MAPS[-1][1], t_map=T1)`. KEYS = where the camera should ARRIVE, timed to the word that names the place. It flies there on a van Wijk zoom-pan path, never fully stops, and never leaves the map.
-- Scenes change UNDER the moving camera: old things dissolve out, new things come in, coastlines never move.
-- Globe → map: radius = `globe_R(cam)`, same centre, 0.3 s dissolve.
-- If you need a different place or style, motivate it: follow something moving (a ship, a line, a character's look), zoom through an object, or match a shape. Build the map image big enough for the widest shot plus 10%.
-- Continuity: whatever the viewer was looking at should still be on screen (or be what we zoom into) after the change.
-- The last frame should set up the first one, so it loops.
-- Check: strips of 10 frames around EVERY scene change, looked at by eye. Any double image, position jump or mirrored coast = fix before posting.
+## LOOK AND TRANSITIONS (owner, Dec 30 11 PM: "use the same visuals and transitions" as geoglobe_tales, "keep the ai mini people if needed")
+We use the same TECHNIQUES. We never copy their footage, artwork, characters, logo, wording or scripts: every map, prop and line is ours.
+Studied frame by frame: El Nino (44.1M), Dingo Fence (9.4M), Most Snow (1M in 4 days). Toolkit: engine/flow/geostyle.py. Working example: engine/flow/example_austria_satellite.py.
+
+### Look
+- One SATELLITE map is home for the whole video (SatMap). The parchment map is retired as the default; a tan, drained map or `history()` is only for the long-ago / grim part, then colour comes back.
+- Countries and areas = `fill()`: see-through saturated colour with terrain visible underneath, soft glow, thin bright edge. No solid paper cut-outs, no thick dark outlines.
+- Heat, wind, sea, influence = soft glowing blobs and thin moving white lines on the map.
+- Labels = `label()`: bold white rounded sans with a coloured glow. Not serif. Hand-written word + arrow for naming a thing.
+- Captions = `caption()`: small, white, whole phrases (captions.build), the 1-2 key words and all numbers in yellow, at about 73% height.
+- Leave the map for one idea at a time: blue blueprint grid with a cut-out object (size, speed, comparison), a photo, a small planet in space with a face for a joke. 3-8 seconds, then back.
+- Small objects do the work: props landing on the map, animals or ships in groups, sun/cloud icons, numbers that tick up, a magnifying glass.
+- Mini people stay, only when a person is actually speaking or doing something. No more than half the scenes.
+
+### Transitions (seconds measured from their reels)
+| Move | How | Length | Use it when |
+|---|---|---|---|
+| Snap zoom out (their main one) | new shot starts buried in blurred terrain and shoots back, 80% done in 0.25 s, then keeps drifting | 0.7 | arriving at a new place or time |
+| Pull / rush | old shot collapses with zoom blur, new subject arrives oversized and settles | 0.55 | into a joke, a face, a dark chapter |
+| Black iris sweep | soft black ball crosses right to left, new shot behind it, only 1-2 fully black frames | 0.4 | starting over, "but first" |
+| Push | new shot shoves the old one out to the left with motion blur | 0.5 | jump to another century |
+| White divider | thin white line slides in and can STOP halfway as a split screen | 0.55 | comparing two places or distances |
+| Reveal | the new world bursts out of the subject with a torn edge | 0.6 | map to blueprint board |
+| Through the lens | magnifying glass grows until its view fills the screen | 0.6 | zooming into a tiny place |
+| Map spin | whole map rotates 180 degrees | 0.8 | opening joke |
+Rules: never the same transition twice in a row; the snap lands on the first word of the new sentence; the camera always drifts between them (Flow); a whoosh on every one; no slow cross-dissolves; no 'whip' smear; no mirrored edges. A new thing appears every 2-2.5 s.
+Opening: they start INSIDE the terrain and snap back to show the hook object within 0.8 s. Our globe dive must be done by 1.2 s and the first odd thing visible by 1.5 s.
+Technical: globe-to-map radius = `globe_R(cam)`. Strips of 10 frames around every scene change, checked by eye.
 
 ## Script: how to write it now
 A reel is ONE question and a chain of answers. Each line must be caused by the line before it. Read it with "therefore" or "but" between lines; if only "and then" fits, cut or reorder.
