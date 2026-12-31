@@ -22,3 +22,15 @@ For each day: views at ~20 h on both platforms, average watch time, skip rate, c
 - Best sequel idea of our own: Finland isn't Scandinavian (25K) -> another "not what you think it is" identity question.
 - Log for every video: length, big moves per 10 s, average watch time, views after 24 h and 72 h.
 - Dec 31, 1:13 AM: owner said "start tomorrow". The full Samoa reel is built in engine/samoa_full (README there). Today's run: finish THAT one (real voice, check, render, post). Don't start a new design.
+
+## Day 1, Thu Dec 31: samoa (the deleted Friday)
+Numbers on the last video (Belgium, posted Dec 29, ~44 h): Instagram 1,442 views, 17.0 s average watch, 28.8% skip, 1 share, 2 saves, 2 comments. YouTube 4,492 views (watch % not reported yet). Context: Finland 25,484 IG / 43.9 s avg; Russia Christmas 16,120 IG / 37.4 s; Austria 11,640 YT. No video went out Dec 30.
+Belgium, watched again as a contact sheet, harshly:
+- Script: a fact list. "And the capital...", "in the far east...", "Our verdict?" Nothing causes the next line, so people leave at 17 s.
+- Transition: a sideways 'whip' smear at ~27 s landing back on the same map (now banned).
+- Visual: parchment map, and the camera sits almost frozen on the same Belgium for ~6 s (2-8 s); the German-speaker count reads 73,000 before ticking to 78,000.
+THE ONE CHANGE TODAY: a story chain (every line linked by but / so / because, the ending answers the hook) instead of a fact list. script_check now OK: 8 turns in 23 sentences, ending ties back to 2011.
+Today's video: 58.9 s, satellite globe dive opener, calendar rip, date line, Samoa vs Sydney week board, 1892 sepia rewind, July 4 x2, paid back. Voice: Fish S2.1 Pro "explainer", loudness normalisation off, two-word emotion tags at every but/so. Fish credits 5,028 -> 3,713.
+Fixes made in checks: year counter now lands on 2011 when "in 2011" is spoken (was showing 2006); "And..." sentence starts removed.
+Known weak spot to watch: the week board holds for ~10 s (26-36 s) with only small motion. If retention dips there on the graph, shorten boards to <= 6 s next time.
+Length: 187 words / 59 s, over the task's 65-95 word target. Kept because the owner said Dec 31 to finish this exact reel; tomorrow goes back to 65-95 words.

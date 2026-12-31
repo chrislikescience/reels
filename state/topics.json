@@ -2,13 +2,6 @@
  "rules": "See research/VIRAL_RESEARCH.md. Take the first topic with status 'todo'. Verify every fact from at least 2 reliable sources before writing. Mark it 'done' with date and links after posting. Research runs re-rank and add topics.",
  "topics": [
   {
-   "slug": "samoa_skipped_day",
-   "title": "The Country That Skipped a Day",
-   "angle": "SEASONAL Dec 31. Hook: who gets New Year first and last? Kiribati's Line Islands and Samoa/Tonga are near the front, American Samoa near the very end, though Samoa and American Samoa are neighbours. Why: Samoa jumped across the date line by deleting Friday Dec 30, 2011, to share weekdays with Australia and New Zealand. Verify offsets, distance and order with 2 sources.",
-   "format": "seasonal + invisible line",
-   "status": "todo"
-  },
-  {
    "slug": "spain_wrong_timezone",
    "title": "Why Spain Is in the Wrong Time Zone",
    "angle": "correction + invisible line: most of Spain is west of Greenwich but uses Central European Time; Franco moved clocks forward in 1940 to match Germany and never moved them back. Twist: sunset after 10 pm in Galicia in summer; Spaniards' late dinners partly follow the sun, not the clock; the Canary Islands use UK time.",
@@ -243,6 +236,24 @@
    "ig": "18097439207223491",
    "length_s": 33,
    "note": "German-speaking area drawn approximately (Liege province east strip). Character refs: Gemini chat 'Austrian Character Generation' holds the two style reference images; they are not in the repo."
+  },
+  {
+   "slug": "samoa_skipped_day",
+   "title": "The Country That Skipped a Day",
+   "angle": "SEASONAL Dec 31. Hook: who gets New Year first and last? Kiribati's Line Islands and Samoa/Tonga are near the front, American Samoa near the very end, though Samoa and American Samoa are neighbours. Why: Samoa jumped across the date line by deleting Friday Dec 30, 2011, to share weekdays with Australia and New Zealand. Verify offsets, distance and order with 2 sources.",
+   "format": "seasonal + invisible line",
+   "status": "done",
+   "date": "2026-12-31",
+   "yt": "BdLYeP31Zts",
+   "ig": "PENDING (posts 6 PM ET)",
+   "video": "videos/samoa.mp4",
+   "angle_used": "The deleted Friday: skipped Dec 30, 2011 to share weekdays with Australia/NZ; 1892 had lived July 4 twice; 119 years later gave it back.",
+   "sources": [
+    "Smithsonian Magazine",
+    "NBC News (Dec 2011)",
+    "NPR (Dec 2011)",
+    "Associated Press via Fox News (Dec 2011)"
+   ]
   }
  ],
  "ranking_note": "Re-ranked 2026-12-27 from our own numbers: identity/culture corrections with a big group who cares (Finland, Christmas, Austria) beat our US oddities (Arizona, Detroit, Michigan, Diomede = our 4 worst). US topics stay but below identity ones; keep reels 35-45 s with country characters. Seasonal map fills (Christmas) get shared: plan Old New Year (Jan 13-14) and Lunar New Year (Feb 6, 2027) ahead."
