@@ -38,5 +38,6 @@ def build(lines, who='N', lead=.04, hold=.3):
     for i, p in enumerate(seq):
         e = p[-1]['t1'] + hold
         if i + 1 < len(seq): e = min(e + .25, seq[i + 1][0]['t0'] - lead) if seq[i + 1][0]['t0'] - e < .5 else e
-        out.append((p[0]['t0'] - lead, e, ' '.join(w['w'] for w in p)))
+        s = ' '.join(w['w'] for w in p).strip(' —–-').replace(' — ', ', ').replace(' – ', ', ')   # never show a loose dash
+        if s: out.append((p[0]['t0'] - lead, e, s))
     return out

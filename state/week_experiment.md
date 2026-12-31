@@ -34,3 +34,4 @@ Today's video: 58.9 s, satellite globe dive opener, calendar rip, date line, Sam
 Fixes made in checks: year counter now lands on 2011 when "in 2011" is spoken (was showing 2006); "And..." sentence starts removed.
 Known weak spot to watch: the week board holds for ~10 s (26-36 s) with only small motion. If retention dips there on the graph, shorten boards to <= 6 s next time.
 Length: 187 words / 59 s, over the task's 65-95 word target. Kept because the owner said Dec 31 to finish this exact reel; tomorrow goes back to 65-95 words.
+- Dec 31, 4 PM check: captions no longer show loose dashes (captions.py strips them). videos/samoa.mp4 replaced for the 6 PM Instagram post; the YouTube copy (BdLYeP31Zts, uploaded earlier) still has four captions with a dash, not worth a re-upload.
