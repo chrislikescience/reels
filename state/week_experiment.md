@@ -36,10 +36,10 @@ Known weak spot to watch: the week board holds for ~10 s (26-36 s) with only sma
 Length: 187 words / 59 s, over the task's 65-95 word target. Kept because the owner said Dec 31 to finish this exact reel; tomorrow goes back to 65-95 words.
 - Dec 31, 4 PM check: captions no longer show loose dashes (captions.py strips them). videos/samoa.mp4 replaced for the 6 PM Instagram post; the YouTube copy (BdLYeP31Zts, uploaded earlier) still has four captions with a dash, not worth a re-upload.
 - Dec 31, 4:50 PM: owner wants graphics IN the video, not as separate pages. The week board was rebuilt inside the Samoa reel (reel.py Wk): Sydney/tomorrow turquoise left, Samoa/today navy right like the map, only the row being spoken stays bright, two rows tear off as LOST. Instagram gets this version; the YouTube copy (uploaded earlier, one upload a day) keeps the old board.
+- Posted: YouTube BdLYeP31Zts (public 18:00 ET), Instagram 18485387035136020 (18:00 ET). Check views at ~20 h in tomorrow's run.
 
 ## Day 2, Fri Jan 1: spain (dinner at 10 PM / the clock is wrong)
 MADE Dec 31 and SCHEDULED for 6 PM ET. The Jan 1 daily run must NOT make or post a second video. It should only: log Samoa's numbers and a harsh review of Samoa here, then prepare the Jan 2 topic (facts and script).
 59.2 s, voice Fish Drama 3 "explainer". Source in engine/spain, texts in state/spain_yt.txt and state/spain_caption_ig.txt.
 THE ONE CHANGE: one object carries the whole story. A dinner plate that is also Spain's clock appears in the hook, cracks on "clock", and is repaired by the sun near the end. No generated images at all; every graphic is vector.
 Checks: 0.2% still frames, movement 6.2, -14.7 LUFS. Fixed before release: empty 1940 map (clocks now pop in one by one), clock vs sun scene was nearly still, ghost plate on the first cut.
-Posted: YouTube BdLYeP31Zts (public 18:00 ET), Instagram 18485387035136020 (18:00 ET). Check views at ~20 h in tomorrow's run.
