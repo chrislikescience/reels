@@ -5,9 +5,24 @@ from geostyle import W, H, cl, io, out5, in3, rgb, zoomblur
 CW, CH, F = 2140, 4200, 2400.
 def surf(a): return C.Context(C.ImageSurface.create_for_data(memoryview(a).cast('B'), C.FORMAT_ARGB32, a.shape[1], a.shape[0], a.shape[1] * 4))
 def noise1(t, s): return math.sin(t * 1.3 + s) * .5 + math.sin(t * .71 + s * 2.1) * .35 + math.sin(t * 2.3 + s * .7) * .15
+class Water:
+    """one ocean for every shot: relief octaves pinned to the world that fade in and out with zoom, so grain size and contrast on screen never change"""
+    def __init__(s, n=1024, seed=8):
+        r = np.random.default_rng(seed); fy, fx = np.fft.fftfreq(n)[:, None], np.fft.fftfreq(n)[None]; f = np.hypot(fx * 1.9 + fy * .35, fy); s.T = []   # long swells, not leather grain
+        for k in range(3):
+            q = np.fft.ifft2(np.fft.fft2(r.normal(0, 1, (n, n))) * np.exp(-(np.log((f + 1e-9) / .022) / .62) ** 2) / (f + .01)).real; g = np.roll(q, 1, 0) - np.roll(q, -1, 0) + .8 * (np.roll(q, 1, 1) - np.roll(q, -1, 1)); g = g / g.std(); s.T.append(np.tile((np.clip(g * 26 + 128, 0, 255)).astype(np.uint8), (2, 2)))
+        s.n = n
+    amt = .062   # raise it while the sea is painted over, so ripples look equally strong
+    def add(s, o, cam):
+        amt = s.amt
+        lon, lat, z = cam; e = math.log2(z / 20.); k0 = math.floor(e); fr = e - k0; acc = None
+        for k, wgt in ((k0, math.cos(fr * math.pi / 2)), (k0 + 1, math.sin(fr * math.pi / 2))):
+            p = 20. * 2 ** k; j = z / p; X, Y = (lon * p) % s.n, (-my(lat) * p) % s.n; iw, ih = CW / j, CH / j; T = s.T[k % 3]
+            M = np.float32([[1 / j, 0, X - iw / 2], [0, 1 / j, Y - ih / 2]]); t = cv2.warpAffine(T, M, (CW, CH), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_WRAP).astype(np.float32); t = (t - 128) * (wgt / 26); acc = t if acc is None else acc + t
+        f = o.astype(np.float32); m = np.clip((f[..., 0] - f[..., 1] - 2) / 9, 0, 1); f *= (1 + amt * acc * m)[..., None]; return np.clip(f, 0, 255).astype(np.uint8)
 class Ground:
     """satellite plane in 3D: cam = (lon, lat, zoom px/deg), pitch and roll in degrees. draw(c, xy) paints ON the ground; proj() gives screen spots for things that stand up."""
-    def __init__(s, img, lon0, lat_top, ppd): s.P = [(img, ppd)]; s.l0, s.yt = lon0, my(lat_top); s.sky = None; s.patch = None
+    def __init__(s, img, lon0, lat_top, ppd): s.P = [(img, ppd)]; s.l0, s.yt = lon0, my(lat_top); s.sky = None; s.patch = None; s.water = Water()
     def __init_pyr(s):
         while s.P[-1][0].shape[1] > 1400: a, p = s.P[-1]; s.P.append((cv2.resize(a, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), p / 2))
     def flat(s, cam):
@@ -18,14 +33,14 @@ class Ground:
         k = z / p; cx, cy = (lon - s.l0) * p, (s.yt - my(lat)) * p
         X0, Y0 = int(max(0, cx - CW / 2 / k - 3)), int(max(0, cy - CH / 2 / k - 3)); X1, Y1 = int(min(a.shape[1], cx + CW / 2 / k + 4)), int(min(a.shape[0], cy + CH / 2 / k + 4))
         o = cv2.warpAffine(a[Y0:Y1, X0:X1], np.float32([[k, 0, CW / 2 - (cx - X0) * k], [0, k, CH / 2 - (cy - Y0) * k]]), (CW, CH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        if k > 1.6: o = cv2.addWeighted(o, 1.4, cv2.GaussianBlur(o, (0, 0), min(6, k)), -.4, 0)
+        if k > 1.2: o = cv2.GaussianBlur(o, (0, 0), min(9, k * 1.1))
         if s.patch is not None and z > 112:   # sharp local ground, feathered into the world map
             L, l0, lt, q0 = s.patch; m, q = L[0], q0
             for i, b in enumerate(L):
                 if q0 / 2 ** i >= z * .8: m, q = b, q0 / 2 ** i
             j = z / q; pq = cv2.warpAffine(m, np.float32([[j, 0, CW / 2 - (lon - l0) * z], [0, j, CH / 2 - (my(lt) - my(lat)) * z]]), (CW, CH), flags=cv2.INTER_CUBIC if j > 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); al = cv2.cvtColor(pq[..., 3], cv2.COLOR_GRAY2BGR); al = cv2.convertScaleAbs(al, alpha=cl((z - 112) / 90))
             o = cv2.add(cv2.multiply(o, 255 - al, scale=1 / 255), cv2.multiply(pq[..., :3], al, scale=1 / 255))
-        return cv2.cvtColor(o, cv2.COLOR_BGR2BGRA)
+        return cv2.cvtColor(s.water.add(o, cam), cv2.COLOR_BGR2BGRA)
     def set_patch(s, a, lon0, lat_top, ppd):
         L = [np.ascontiguousarray(a)]
         while L[-1].shape[1] > 420: L.append(cv2.resize(L[-1], None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA))

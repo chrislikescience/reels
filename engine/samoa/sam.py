@@ -68,7 +68,7 @@ def A(t):  # globe spins half the planet and lands on the Pacific
     c.get_target().flush(); return fr
 KB = [(1.75, (-172.15, -13.95, 560, 46, -8)), (2.55, (-172.0, -13.8, 690, 40, -3)), (3.2, (-170.95, -14.3, 860, 36, 5)), (3.95, (-171.68, -13.98, 415, 26, 3)), (5.6, (-171.64, -14.0, 452, 18, -3))]
 def B(t):
-    kd = io((t - 3.35) / .7)
+    kd = io((t - 3.35) / .7); GR.water.amt = .062 * (1 + .85 * kd)
     def d(c, xy):
         if kd: days(c, xy, 1, t, kd)
         isle(c, xy, 'WSM', GOLD, kd, .30); isle(c, xy, 'ASM', BLUE, kd, .5)
@@ -81,6 +81,7 @@ def B(t):
 KC = [(5.45, (-172.0, -14.0, 260, 24, 4)), (6.4, (-172.4, -12.6, 62, 32, -4)), (8.7, (-172.0, -13.6, 120, 16, 4))]
 TJ = 7.55
 def Cc(t):
+    GR.water.amt = .062 * 1.6
     x = (t - TJ) / .55; u = 0 if x < 0 else min(1.1, pop(t, TJ, .6))
     def d(c, xy): days(c, xy, u, t); isle(c, xy, 'WSM', GOLD if u > .5 else BLUE, 1, .8); isle(c, xy, 'ASM', BLUE, 1, .8)
     fr, cam, pi, ro = ground(t, KC, d); c = surf(fr); xs, ys, _ = GR.proj(cam, *SAM, pi, ro); a = cl((t - 5.7) * 4)
@@ -109,6 +110,7 @@ _q = random.Random(5); PAR = [(_q.uniform(-1, 1), _q.uniform(-1, 1)) for _ in ra
 KE = [(11.9, (-172.0, -14.1, 330, 46, 7)), (13.5, (-171.7, -13.85, 400, 34, -3)), (15.6, (-171.62, -13.9, 452, 27, -5))]
 FW = [(12.35 + i * .27 + _q.uniform(-.05, .05), _q.uniform(-210, 230), _q.uniform(250, 560), _q.choice([GOLD, '#ff4f7b', '#7dffb0', '#8fd3ff', '#ffffff'])) for i in range(11)]
 def E(t):
+    GR.water.amt = .062 * 1.85
     def d(c, xy):
         days(c, xy, 1, t); c.rectangle(0, 0, CW, CH); c.set_source_rgba(.01, .01, .07, .42); c.fill(); isle(c, xy, 'WSM', GOLD, 1, .36); isle(c, xy, 'ASM', BLUE, 1, .5)
         fl = sum(max(0, 1 - (t - f0 - .28) / .5) for f0, *_ in FW if t > f0 + .28); p = xy([SAM])[0]; g = C.RadialGradient(p[0], p[1], 0, p[0], p[1], 620); g.add_color_stop_rgba(0, 1, .75, .35, min(.6, .4 * fl)); g.add_color_stop_rgba(1, 1, .75, .35, 0); c.set_source(g); c.paint()

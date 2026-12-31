@@ -26,6 +26,7 @@ Let one object carry through: the thing on screen TURNS INTO the next thing (win
 - `worldmap.build()` makes map ground anywhere on Earth (the detailed satellite files stop at 8 S and only cover 240 W to 62 E).
 
 - SHARPNESS (owner: "why did the water lose quality?"): never stretch map ground more than 1.5x. Compare the shot's zoom (px per degree) with the source: world15 = 15, big satellite files = 60. Closer than that, build a local patch at the shot's own resolution (`localmap.build` + `Ground.set_patch`: real coastline, drawn relief, reef, water). Check a full-size frame, not a thumbnail.
+- WATER CONSISTENCY (owner: "make sure the quality in the water is consistent"): one ocean for the whole video. `cine.Water` adds the same ripples at every zoom, and `localmap.build(world=...)` takes its sea colour from the wide map. Raise `GR.water.amt` while the sea is painted over (about x1.6-1.85). Before rendering, run a copy of `engine/samoa/watercheck.py` on 8-10 moments: ripple contrast should stay within about 4-5.5% in every shot, and the shots should look like the same sea side by side.
 - SUBJECT SIZE (owner: "why do the islands look small compared to everything else?"): the thing being talked about fills 50-85% of the width in its own shot. Signs, pins and labels stay smaller than the place they mark. If two places are far apart, go close on one, fly to the other, then pull back.
 - The owner LIKES the spin-and-dive into the globe. Keep it as the opener, sharp all the way in, and vary where it spins from.
 
