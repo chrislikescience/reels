@@ -42,3 +42,4 @@ MADE Dec 31 and SCHEDULED for 6 PM ET. The Jan 1 daily run must NOT make or post
 59.2 s, voice Fish Drama 3 "explainer". Source in engine/spain, texts in state/spain_yt.txt and state/spain_caption_ig.txt.
 THE ONE CHANGE: one object carries the whole story. A dinner plate that is also Spain's clock appears in the hook, cracks on "clock", and is repaired by the sun near the end. No generated images at all; every graphic is vector.
 Checks: 0.2% still frames, movement 6.2, -14.7 LUFS. Fixed before release: empty 1940 map (clocks now pop in one by one), clock vs sun scene was nearly still, ghost plate on the first cut.
+Posted: YouTube BdLYeP31Zts (public 18:00 ET), Instagram 18485387035136020 (18:00 ET). Check views at ~20 h in tomorrow's run.
