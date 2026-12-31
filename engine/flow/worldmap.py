@@ -7,7 +7,7 @@ def build(lon0, lon1, lat0, lat1, ppd=60, W15='/home/claude/reels/world15.npy', 
     lon = lon0 + (np.arange(Wd) + .5) / ppd; mx = ((lon + 180) % 360) * E - .5; myy = (90 - lat) * E - .5
     pad = np.concatenate([np.asarray(w), np.asarray(w[:, :8])], 1); o = np.zeros((Hd, Wd, 3), np.uint8)
     for a in range(0, Hd, 2000): o[a:a + 2000] = cv2.remap(pad, np.tile(mx.astype(np.float32), (len(myy[a:a + 2000]), 1)), np.repeat(myy[a:a + 2000, None].astype(np.float32), Wd, 1), cv2.INTER_CUBIC)
-    o = cv2.GaussianBlur(o, (0, 0), 2.2).astype(np.float32); land = np.zeros((Hd, Wd), np.uint8)
+    o = o.astype(np.float32); land = np.zeros((Hd, Wd), np.uint8)
     for f in json.load(open(GEO))['features']:
         g = f['geometry']; P = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
         for p in P:
@@ -17,6 +17,6 @@ def build(lon0, lon1, lat0, lat1, ppd=60, W15='/home/claude/reels/world15.npy', 
                 q = np.stack([(r[:, 0] + sh - lon0) * ppd, (my(lat1) - myv(np.clip(r[:, 1], -84, 84))) * ppd], 1); cv2.fillPoly(land, [np.round(q * 8).astype(np.int32)], 255, cv2.LINE_AA, 3)
     rg = np.random.default_rng(3); n = sum(cv2.resize(cv2.GaussianBlur(rg.normal(0, 1, (Hd // q + 2, Wd // q + 2)).astype(np.float32), (0, 0), 1.3), (Wd, Hd), interpolation=cv2.INTER_CUBIC) * a for q, a in ((64, 1.), (28, .8), (12, .7), (5, .5)))
     gy, gx = np.gradient(cv2.GaussianBlur(n, (0, 0), 1.5)); hill = np.clip((gx + gy) * 16, -1, 1); L = land[..., None] / 255.; shelf = np.exp(-cv2.distanceTransform(255 - land, cv2.DIST_L2, 5) / 9)[..., None]
-    base = np.array([112, 74, 22], np.float32); sea = o * .45 + base * .55; sea = sea * (1 + .17 * hill[..., None]) + shelf * np.array([95, 85, 35]); ld = o * (1 + .20 * hill[..., None]) + 6
+    g = cv2.cvtColor(o.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32); rel = g - cv2.GaussianBlur(g, (0, 0), 30); dep = np.clip((g - 118) / 70, 0, 1)[..., None]; base = np.array([92, 54, 14], np.float32); sea = base * (1 - dep) + np.array([150, 116, 40], np.float32) * dep; sea = sea * (1 + np.clip(rel / 36, -.5, .8) + .07 * hill)[..., None] + shelf * np.array([95, 85, 35]); ld = o * (1 + .20 * hill[..., None]) + 6
     ld = np.where((o[..., :1] > o[..., 1:2] + 4), np.array([52, 98, 78], np.float32) * (1 + .35 * hill[..., None]), ld)   # tiny islands the coarse image paints as sea
     return np.ascontiguousarray(np.clip(sea * (1 - L) + ld * L, 0, 255).astype(np.uint8))

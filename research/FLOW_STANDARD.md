@@ -25,6 +25,10 @@ Let one object carry through: the thing on screen TURNS INTO the next thing (win
 - Shot length 1.5-4 s; something new lands on a key word every 1-2 s; wide, close, wide, close. Never two shots in a row at the same size and angle.
 - `worldmap.build()` makes map ground anywhere on Earth (the detailed satellite files stop at 8 S and only cover 240 W to 62 E).
 
+- SHARPNESS (owner: "why did the water lose quality?"): never stretch map ground more than 1.5x. Compare the shot's zoom (px per degree) with the source: world15 = 15, big satellite files = 60. Closer than that, build a local patch at the shot's own resolution (`localmap.build` + `Ground.set_patch`: real coastline, drawn relief, reef, water). Check a full-size frame, not a thumbnail.
+- SUBJECT SIZE (owner: "why do the islands look small compared to everything else?"): the thing being talked about fills 50-85% of the width in its own shot. Signs, pins and labels stay smaller than the place they mark. If two places are far apart, go close on one, fly to the other, then pull back.
+- The owner LIKES the spin-and-dive into the globe. Keep it as the opener, sharp all the way in, and vary where it spins from.
+
 ## 3. Voice: more emotion (owner asked Dec 30)
 Fish S2.1 Pro obeys directions in square brackets. Measured: gentle single-word tags changed nothing; strong two-word tags + punctuation + Loudness Normalization OFF raised the pitch from 125 to 158 Hz and sped it up.
 - One direction per sentence, two words: [playful, amused] [baffled, high pitch] [hushed, suspenseful] [urgent, fast] [astonished, laughing] [low, deadpan]. Change the feeling at every but/so. [long pause] before a punchline.

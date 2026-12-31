@@ -2,9 +2,9 @@ import sys, math, json, random, subprocess, numpy as np, cv2, cairocffi as C
 from cine import *; from geostyle import fill, label, caption, _font
 from flow import Flow
 sys.path.insert(0, '.')
-GR = Ground(np.load('pac.npy'), -235., 40., 60.)
+GR = Ground(np.load('pac.npy'), -235., 40., 60.); GR.set_patch(np.load('loc.npy'), -174.6, -9.6, 560.)
 
-EQ = cv2.cvtColor(cv2.imread('/home/claude/aut/world_eq.jpg'), cv2.COLOR_BGR2BGRA); EQH, EQW = EQ.shape[:2]; YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
+_w = np.asarray(np.load('/home/claude/reels/world15.npy')); _e = cv2.resize(cv2.imread('/home/claude/aut/world_eq.jpg'), (5400, 2700), interpolation=cv2.INTER_CUBIC).astype(np.float32); _g = cv2.cvtColor(_w, cv2.COLOR_BGR2GRAY).astype(np.float32); _e *= (1 + np.clip((_g - cv2.GaussianBlur(_g, (0, 0), 9)) / 38, -.5, .8))[..., None]; EQ = cv2.cvtColor(np.clip(_e, 0, 255).astype(np.uint8), cv2.COLOR_BGR2BGRA); EQH, EQW = EQ.shape[:2]; YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 RG = {k: [np.array(r) for r in v] for k, v in json.load(open('rings.json')).items()}
 SAM, ASM_ = (-172.1, -13.75), (-170.72, -14.3); GOLD, BLUE, RED = '#ffb51f', '#2f86ff', '#ff3b30'
 L0 = [(-180, 40), (-180, 3), (-163, 3), (-162.5, 5), (-156, 5), (-151.5, -6), (-151.5, -10.5), (-157, -10.5), (-163, -6), (-172.6, -7), (-173.3, -10), (-173.3, -13), (-173.2, -15.2), (-172.9, -15.7), (-172.8, -30), (-172.8, -45), (-180, -51), (-180, -54.5)]
@@ -66,25 +66,25 @@ def A(t):  # globe spins half the planet and lands on the Pacific
             for j in range(2): p = (t * 1.5 + j * .5) % 1; c.arc(x, y, 12 + 60 * p, 0, 6.3); c.set_source_rgba(*rgb(col, (1 - p) * k)); c.set_line_width(5); c.stroke()
             c.arc(x, y, 13 * k, 0, 6.3); c.set_source_rgba(*rgb(col)); c.fill_preserve(); c.set_source_rgba(1, 1, 1, 1); c.set_line_width(4); c.stroke()
     c.get_target().flush(); return fr
-KB = [(1.75, (-171.5, -14.35, 240, 40, -7)), (3.5, (-171.35, -14.05, 330, 27, 3)), (5.6, (-171.1, -13.95, 372, 20, 6))]
+KB = [(1.75, (-172.15, -13.95, 560, 46, -8)), (2.55, (-172.0, -13.8, 690, 40, -3)), (3.2, (-170.95, -14.3, 860, 36, 5)), (3.95, (-171.68, -13.98, 415, 26, 3)), (5.6, (-171.64, -14.0, 452, 18, -3))]
 def B(t):
     kd = io((t - 3.35) / .7)
     def d(c, xy):
         if kd: days(c, xy, 1, t, kd)
-        isle(c, xy, 'WSM', GOLD if kd > .5 else '#ffffff', 1, .55); isle(c, xy, 'ASM', BLUE if kd > .5 else '#ffffff', 1, .6)
-        if 2.55 < t < 3.75:
-            p, q = xy([(-171.44, -14.03), (-170.84, -14.33)]); u = io((t - 2.55) / .45); a = 1 - io((t - 3.4) / .3); c.move_to(*p); c.line_to(*(p + (q - p) * u)); c.set_dash([18, 14]); c.set_line_width(8); c.set_source_rgba(*rgb('#ffd83d', a)); c.stroke(); c.set_dash([])
+        isle(c, xy, 'WSM', GOLD, kd, .30); isle(c, xy, 'ASM', BLUE, kd, .5)
+        if 2.5 < t < 3.75:
+            p, q = xy([(-171.44, -14.03), (-170.84, -14.33)]); u = io((t - 2.5) / .55); a = 1 - io((t - 3.4) / .3); c.move_to(*p); c.line_to(*(p + (q - p) * u)); c.set_dash([30, 22]); c.set_line_width(11); c.set_source_rgba(*rgb('#ffd83d', a)); c.stroke(); c.set_dash([])
     fr, cam, pi, ro = ground(t, KB, d); c = surf(fr); xs, ys, _ = GR.proj(cam, *SAM, pi, ro); xa, ya, _ = GR.proj(cam, *ASM_, pi, ro)
-    label(c, 'SAMOA', xs, ys + 150, 58, a=cl((t - 1.95) * 5), k=pop(t, 1.95), glow='#ff8a00'); label(c, 'AMERICAN SAMOA', min(xa, W - 215), ya + 95, 40, a=cl((t - 2.15) * 5), k=pop(t, 2.15))
-    if 2.7 < t < 3.75: xm, ym, _ = GR.proj(cam, -171.12, -14.1, pi, ro); label(c, 'under 100 miles', xm, ym - 60, 44, '#ffd83d', a=1 - io((t - 3.4) / .3), k=pop(t, 2.7), glow='#000000')
-    pin(c, xs, ys, pop(t, 3.75), t, 0, 'JAN', '1', GOLD); pin(c, xa, ya, pop(t, 4.2), t, 2, 'DEC', '31', BLUE, .36); c.get_target().flush(); return fr
-KC = [(5.45, (-172.2, -14.2, 120, 22, 4)), (6.5, (-172.6, -12.0, 40, 30, -4)), (8.7, (-171.9, -13.0, 66, 14, 4))]
+    label(c, 'SAMOA', xs, ys + 40 + .30 * cam[2], 62, a=cl((t - 1.95) * 5), k=pop(t, 1.95), glow='#ff8a00'); label(c, 'AMERICAN SAMOA', min(xa, W - 215), ya + 50 + .13 * cam[2], 40, a=cl((t - 2.85) * 5), k=pop(t, 2.85))
+    if 2.8 < t < 3.75: xm, ym, _ = GR.proj(cam, -171.12, -14.1, pi, ro); label(c, 'under 100 miles', min(W - 230, max(230, xm)), ym - 120, 50, '#ffd83d', a=1 - io((t - 3.4) / .3), k=pop(t, 2.8), glow='#000000')
+    pin(c, *GR.proj(cam, -172.42, -13.62, pi, ro)[:2], pop(t, 3.75), t, 0, 'JAN', '1', GOLD, .40); pin(c, xa, ya, pop(t, 4.2), t, 2, 'DEC', '31', BLUE, .33); c.get_target().flush(); return fr
+KC = [(5.45, (-172.0, -14.0, 260, 24, 4)), (6.4, (-172.4, -12.6, 62, 32, -4)), (8.7, (-172.0, -13.6, 120, 16, 4))]
 TJ = 7.55
 def Cc(t):
     x = (t - TJ) / .55; u = 0 if x < 0 else min(1.1, pop(t, TJ, .6))
     def d(c, xy): days(c, xy, u, t); isle(c, xy, 'WSM', GOLD if u > .5 else BLUE, 1, .8); isle(c, xy, 'ASM', BLUE, 1, .8)
     fr, cam, pi, ro = ground(t, KC, d); c = surf(fr); xs, ys, _ = GR.proj(cam, *SAM, pi, ro); a = cl((t - 5.7) * 4)
-    x1, y1, _ = GR.proj(cam, -179.0 if t < 7.3 else -176.6, -17.0, pi, ro); x2, y2, _ = GR.proj(cam, -165.4, -17.0, pi, ro); label(c, 'TOMORROW', max(230, x1), min(y1, H * .66), 58, a=a, k=pop(t, 5.75), glow='#ff8a00', rot=-.05); label(c, 'TODAY', min(W - 170, x2), min(y2, H * .66), 58, a=a, k=pop(t, 5.95), rot=.05)
+    x1, y1, _ = GR.proj(cam, -178.2 if t < 7.3 else -176.6, -16.6, pi, ro); x2, y2, _ = GR.proj(cam, -167.6, -16.6, pi, ro); label(c, 'TOMORROW', max(225, x1), min(y1, H * .66), 58, a=a, k=pop(t, 5.75), glow='#ff8a00', rot=-.05); label(c, 'TODAY', min(W - 170, x2), min(y2, H * .66), 58, a=a, k=pop(t, 5.95), rot=.05)
     j = 0 if x < 0 or x > 1.2 else math.sin(math.pi * min(1, x)) ; p = (t * 1.7) % 1; c.arc(xs, ys, 26 + 60 * p, 0, 6.3); c.set_source_rgba(1, 1, 1, 1 - p); c.set_line_width(5); c.stroke()
     label(c, 'SAMOA', xs, ys - 92 - 60 * j, 54, a=a, k=1 + .35 * j, glow='#ff8a00' if u > .5 else '#1f6bff'); c.get_target().flush(); return fr
 BGP = None
@@ -106,11 +106,11 @@ def Dd(t):  # the calendar loses a page
     if t > t2: x = (t - t2) / .8; [(c.save(), c.translate(rx * 330 * out5(x) * 1.2, -230 + ry * 90 + 620 * x * x * abs(rx) + 80 * x), c.rotate(rx * 9 * x), c.rectangle(-9, -5, 18, 10), c.set_source_rgba(1, 1, 1, cl(1.4 - x)), c.fill(), c.restore()) for rx, ry in PAR]
     c.get_target().flush(); return fr
 _q = random.Random(5); PAR = [(_q.uniform(-1, 1), _q.uniform(-1, 1)) for _ in range(46)]
-KE = [(11.9, (-171.9, -14.3, 215, 44, 7)), (13.6, (-171.5, -14.15, 300, 33, -3)), (15.6, (-171.4, -14.15, 335, 26, -5))]
+KE = [(11.9, (-172.0, -14.1, 330, 46, 7)), (13.5, (-171.7, -13.85, 400, 34, -3)), (15.6, (-171.62, -13.9, 452, 27, -5))]
 FW = [(12.35 + i * .27 + _q.uniform(-.05, .05), _q.uniform(-210, 230), _q.uniform(250, 560), _q.choice([GOLD, '#ff4f7b', '#7dffb0', '#8fd3ff', '#ffffff'])) for i in range(11)]
 def E(t):
     def d(c, xy):
-        days(c, xy, 1, t); c.rectangle(0, 0, CW, CH); c.set_source_rgba(.01, .01, .07, .42); c.fill(); isle(c, xy, 'WSM', GOLD, 1, .75); isle(c, xy, 'ASM', BLUE, 1, .5)
+        days(c, xy, 1, t); c.rectangle(0, 0, CW, CH); c.set_source_rgba(.01, .01, .07, .42); c.fill(); isle(c, xy, 'WSM', GOLD, 1, .36); isle(c, xy, 'ASM', BLUE, 1, .5)
         fl = sum(max(0, 1 - (t - f0 - .28) / .5) for f0, *_ in FW if t > f0 + .28); p = xy([SAM])[0]; g = C.RadialGradient(p[0], p[1], 0, p[0], p[1], 620); g.add_color_stop_rgba(0, 1, .75, .35, min(.6, .4 * fl)); g.add_color_stop_rgba(1, 1, .75, .35, 0); c.set_source(g); c.paint()
     fr, cam, pi, ro = ground(t, KE, d); c = surf(fr); xs, ys, _ = GR.proj(cam, *SAM, pi, ro); xa, ya, _ = GR.proj(cam, *ASM_, pi, ro); c.set_operator(C.OPERATOR_ADD); c.set_line_cap(C.LINE_CAP_ROUND)
     for i, (f0, dx, hh, col) in enumerate(FW):
@@ -120,8 +120,8 @@ def E(t):
             u = (q - .28) / 1.12; r = 270 * out5(u * .8); rn = random.Random(i)
             for j in range(34):
                 an = j * 6.283 / 34 + rn.random() * .15; m = r * (.55 + .45 * (j % 2)) ; x, y = xs + dx + math.cos(an) * m, ys - hh + math.sin(an) * m + 95 * u * u; c.move_to(x, y); c.line_to(x - math.cos(an) * 44 * (1 - u), y - math.sin(an) * 44 * (1 - u)); c.set_line_width(11 * (1 - u) + 2); c.set_source_rgba(*rgb(col, (1 - u) ** 1.3)); c.stroke()
-    c.set_operator(C.OPERATOR_OVER); label(c, 'HAPPY NEW YEAR!', max(300, xs - 40), ys + 165, 46, a=cl((t - 12.6) * 5), k=pop(t, 12.6), glow='#ff8a00')
-    pin(c, xa, ya, pop(t, 13.5), t, 2, 'DEC', '31', BLUE, .40); s = max(0, 86400 - (t - 13.7) * 5200); label(c, '%02d:%02d:%02d' % (s // 3600 if s < 86400 else 24, s % 3600 // 60 if s < 86400 else 0, s % 60 if s < 86400 else 0), min(xa, W - 200), ya + 96, 62, '#ffd83d', a=cl((t - 13.7) * 5), k=pop(t, 13.7)); c.get_target().flush(); return fr
+    c.set_operator(C.OPERATOR_OVER); label(c, 'HAPPY NEW YEAR!', max(300, xs - 40), ys + 190, 50, a=cl((t - 12.6) * 5), k=pop(t, 12.6), glow='#ff8a00')
+    pin(c, xa, ya, pop(t, 13.5), t, 2, 'DEC', '31', BLUE, .34); s = max(0, 86400 - (t - 13.7) * 5200); label(c, '%02d:%02d:%02d' % (s // 3600 if s < 86400 else 24, s % 3600 // 60 if s < 86400 else 0, s % 60 if s < 86400 else 0), min(xa, W - 200), ya + 125, 60, '#ffd83d', a=cl((t - 13.7) * 5), k=pop(t, 13.7)); c.get_target().flush(); return fr
 SC = [(0, A), (1.75, B), (5.45, Cc), (8.7, Dd), (11.95, E)]; END = 15.6
 CUTS = [Cut(1.75, 'in', y=H * .47), Cut(5.45, 'out'), Cut(8.7, 'in', y=H * .5), Cut(11.95, 'out')]
 CAP = [(.15, 1.7, 'Look at these two islands.'), (1.95, 3.45, "They're basically neighbors."), (3.6, 5.35, "But one is already in tomorrow."), (5.6, 7.4, 'Until 2011, they shared a day.'), (7.45, 8.6, 'Then Samoa jumped the line!'), (8.85, 10.35, 'So they went to bed on Thursday,'), (10.5, 11.85, 'and woke up on Saturday.'), (12.1, 13.5, 'Tonight, one island celebrates.'), (13.6, 15.6, 'The other waits a whole day.')]
