@@ -8,3 +8,4 @@
 2026-12-29 belgium IG 18097439207223491 YT fCQGpFXy_j4 (scheduled public 18:00 ET); Fish credits left 5840
 - Dec 30 (late): owner confirmed; permanently deleted the four videos under 1,000 views: Instagram Michigan (403) + Turkey (170), YouTube Detroit (267) + Michigan (131). The other 7 YouTube and 8 Instagram videos stay. Their old links/IDs no longer work. Future deletions still need the owner's OK each time.
 2026-12-31 samoa YT BdLYeP31Zts (scheduled public 18:00 ET) IG pending 18:00 ET; Fish credits left 3713
+2027-01-01 spain_wrong_timezone ALREADY MADE AND SCHEDULED for 18:00 ET (videos/spain.mp4; YouTube uploads ~3:15 AM ET with publish_at 18:00 ET, Instagram at 18:00 ET, both posted by the owner's main chat). Daily run on Jan 1: do NOT make, upload or post another video. Fish credits left 2641
