@@ -18,7 +18,7 @@ Characters only when a person does something; at most a third of the scenes. Len
 - Real vector drawing (cairo in the engine, SVG for mock-ups): crisp shapes, lines, grids, charts. No walls of text.
 - Few words, big, bold, high contrast. One idea per graphic, one accent colour, lots of empty space, light depth (gradient, soft shadow, clean border).
 - Reels stay 9:16; a graphic made on its own is 16:9 unless the owner says vertical.
-- When handing the owner a graphic: show it first, then at most one short sentence.
+- Build graphics straight into the reel (9:16, timed to the words). No separate artifact pages unless asked. When showing the owner: the video first, then a short note.
 - Example: engine/graphics/week_overlap.html (replaces the 10-second week board: links, two breaks, one slide, done).
 
 ## 1. Invent the visual for THIS topic, every time

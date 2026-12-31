@@ -127,24 +127,48 @@ def icon(c, kind, x, y, s, a=1.):
     elif kind == 'beach': c.arc(0, -4, 34, math.pi, 0); c.close_path(); c.set_source_rgba(*rgb('#ff5a4d', a)); c.fill(); c.move_to(-12, -4); c.curve_to(-12, -26, -6, -36, 0, -38); c.curve_to(6, -36, 12, -26, 12, -4); c.close_path(); c.set_source_rgba(1, 1, 1, a); c.fill(); c.move_to(0, -4); c.line_to(0, 34); c.set_source_rgba(1, 1, 1, a); c.stroke()
     else: c.rectangle(-26, -4, 52, 36); c.set_source_rgba(1, 1, 1, a); c.fill(); c.move_to(-34, -2); c.line_to(0, -30); c.line_to(34, -2); c.close_path(); c.set_source_rgba(*rgb('#ff8a4a', a)); c.fill(); c.move_to(0, -30); c.line_to(0, -54); c.move_to(-9, -44); c.line_to(9, -44); c.set_source_rgba(1, 1, 1, a); c.stroke(); c.rectangle(-7, 10, 14, 22); c.set_source_rgba(*rgb('#6b3d12', a)); c.fill()
     c.restore()
-def Wk(t):   # the same days, side by side
-    fr, k, ro = board(t); c = surf(fr); tf, ts, tu, ty, tl = w('s5', 'friday'), w('s5', 'saturday'), w('s5', 'sunday'), w('s5', 'back'), w('s6', 'two'); RH = 172
-    foc = keyed(t, (tW, 2.8), (tf - .25, 3.9), (ts + .5, 4.0), (tu - .3, 5.2), (ty + .7, 5.4), (T0('s6') + .35, 3.3)); z = keyed(t, (tW, .90), (tf - .25, 1.10), (ts + .5, 1.15), (w('s5', 'church'), 1.05), (tu, 1.12), (ty + .7, 1.17), (T0('s6') + .4, .93), (tJ, 1.0))
-    c.translate(W / 2, H * .43); c.rotate(ro * 1.2); c.scale(z, z); c.translate(0, -(foc - 3.) * RH)
-    for x, s, col in ((-250, 'SAMOA', BLUE), (250, 'SYDNEY', GOLD)): label(c, s, x, -3 * RH - 122, 64, glow=col, k=pop(t, tW + (.12 if x < 0 else .24)))
-    for i in range(7):
-        lost = i in (4, 6); g = pop(t, tW + .1 + .05 * i); fall = cl((t - tl - .06 * (i == 6)) / .75) if lost else 0; y = (i - 3) * RH
-        if g <= 0: continue
-        for x, dn in ((-250, WK[i]), (250, WK[i + 1])):
-            we = dn in ('SAT', 'SUN'); on = 1. if t > T0('s6') or not lost else 1.; hot = (lost and ((i == 4 and (t > tf - .1 if x < 0 else t > ts - .1)) or (i == 6 and (t > tu - .1 if x < 0 else t > ty - .1)))); c.save(); c.translate(x + (-1 if x < 0 else 1) * 420 * fall ** 2, y + 1100 * fall ** 2.2); c.rotate((-1 if x < 0 else 1) * 1.0 * fall ** 1.5); c.scale(g, g); hk = 1 + .06 * hot * math.sin(t * 7) ** 2; c.scale(hk, hk)
-            shadow_card(c, -215, -72, 430, 144, 24, ('#2b6fe0' if x < 0 else '#ffb51f') if not we else '#46506e', 1., ('#1d50b4' if x < 0 else '#f09a10') if not we else '#323b57'); center(c, dn, -70, 2, 74, '#ffffff'); icon(c, 'work' if not we else ('beach' if dn == 'SAT' else 'church'), 120, 4, 1.35)
-            if hot: S.rr(c, -215, -72, 430, 144, 24); c.set_line_width(9); c.set_source_rgba(1, 1, 1, .95); c.stroke()
+WBG = None
+def Wk(t):
+    """Sydney's side (tomorrow, turquoise, left) against Samoa's side (today, navy, right), exactly as on the map. Each row is one moment."""
+    global WBG
+    if WBG is None:
+        g = np.zeros((H, W, 4), np.uint8); v = np.linspace(0, 1, H)[:, None]; g[..., 3] = 255
+        for x0, x1, a, b in ((0, W // 2, (150, 138, 12), (190, 182, 26)), (W // 2, W, (104, 44, 16), (54, 22, 8))):
+            for ch in range(3): g[:, x0:x1, ch] = a[ch] + (b[ch] - a[ch]) * v
+        WBG = g
+    tf, ts, tu, ty, t6, tl = w('s5', 'friday'), w('s5', 'saturday'), w('s5', 'sunday'), w('s5', 'back'), T0('s6'), w('s6', 'two'); fr = WBG.copy(); c = surf(fr)
+    P, BH, BW = 152, 132, 404; f5 = io((t - tf + .35) / .4) * (1 - io((t - tu + .55) / .4)); f0 = io((t - tu + .35) / .4) * (1 - io((t - t6) / .4)); foc = 3 + 1.15 * f5 - .15 * f0; z = .955 + .13 * f5 + .06 * f0 + .012 * noise1(t * .8, 3) + .004 * (t - tW)
+    off = (t * 46) % 152
+    for k in range(-1, 14): c.move_to(0, k * 152 + off); c.line_to(W, k * 152 + off); c.set_source_rgba(1, 1, 1, .06); c.set_line_width(3); c.stroke()
+    c.rectangle(W / 2 - 4, 0, 8, H); c.set_source_rgba(1, 1, 1, 1); c.fill()
+    c.save(); c.translate(W / 2, H * .405); c.rotate(.010 * noise1(t * .7, 8)); c.scale(z, z); c.translate(0, -(foc - 3) * P)
+    for x, s_ in ((-262, 'SYDNEY'), (262, 'SAMOA')):
+        k = pop(t, tW + (.05 if x < 0 else .15))
+        if k > 0: c.save(); c.translate(x, -3 * P - 118); c.scale(k, k); center(c, s_, 0, 0, 74, '#ffffff', 1 - .55 * max(f5, 0)); c.restore()
+    for r in range(7):
+        lost = r in (0, 5); act = f0 if r == 0 else f5 if r == 5 else 0; a = 1 - .68 * max(f5, f0) * (1 - act); y = (r - 3) * P; k = pop(t, tW + .08 + .055 * r)
+        if k <= 0: continue
+        fall = cl((t - tl - (.12 if r == 0 else 0)) / .7) if lost else 0
+        if 0 < r < 5:                       # both open: linked
+            q = out5((t - tW - .55 - .09 * r) / .35)
+            if q > 0: c.move_to(-56 * q, y); c.line_to(56 * q, y); c.set_line_width(20); c.set_line_cap(C.LINE_CAP_ROUND); c.set_source_rgba(1, 1, 1, a); c.stroke()
+        for side in (-1, 1):
+            d = WK[r] if side < 0 else (['SUN'] + WK)[r]; op = d not in ('SAT', 'SUN'); hit = {(-1, 5): ts, (1, 5): tf, (1, 0): tu, (-1, 0): ty}.get((side, r)); on = pop(t, hit - .12, .3) if hit and (act > 0 or fall or t > hit) else 0; sc = k * (1 + .06 * act + .10 * max(0, 1 - abs(t - (hit or -9)) / .16))
+            c.save(); c.translate(side * (262 + 560 * fall ** 2), y + 900 * fall ** 2.3); c.rotate(side * .9 * fall ** 1.4); c.scale(sc, sc)
+            if op:
+                S.rr(c, -BW / 2 + 7, -BH / 2 + 14, BW, BH, 22); c.set_source_rgba(.01, .05, .15, .30 * a); c.fill(); S.rr(c, -BW / 2, -BH / 2, BW, BH, 22); g = C.LinearGradient(0, -BH / 2, 0, BH / 2); c1, c2 = (('#ffffff', '#dff3f4') if side < 0 else ('#ffd35c', '#ffb41f')); g.add_color_stop_rgba(0, *rgb(c1, a)); g.add_color_stop_rgba(1, *rgb(c2, a)); c.set_source(g); c.fill()
+            else: S.rr(c, -BW / 2 + 4, -BH / 2 + 4, BW - 8, BH - 8, 20); c.set_source_rgba(.01, .06, .18, .28 * a); c.fill_preserve(); c.set_line_width(6); c.set_source_rgba(1, 1, 1, a * (.45 + .55 * min(1, on))); c.stroke()
+            ink = ('#0b6f7a' if side < 0 else '#5a3500') if op else '#ffffff'; sh = 74 * min(1, on); center(c, d, -sh, 2, 78, ink, a * (1 if op else .85))
+            if on > 0: icon(c, 'work' if op else ('beach' if d == 'SAT' else 'church'), 118, 4, 1.45 * on, a)
             c.restore()
         if lost:
-            tx = ts + .2 if i == 4 else ty + .15; kx = pop(t, tx)
-            if kx > 0 and fall < .3: c.save(); c.translate(0, y); c.scale(kx, kx); c.arc(0, 0, 50, 0, 6.3); c.set_source_rgba(*rgb(RED, 1 - fall * 3)); c.fill_preserve(); c.set_source_rgba(1, 1, 1, 1 - fall * 3); c.set_line_width(7); c.stroke(); c.set_line_width(13); c.set_line_cap(C.LINE_CAP_ROUND); c.move_to(-19, -19); c.line_to(19, 19); c.move_to(19, -19); c.line_to(-19, 19); c.stroke(); c.restore()
-            if t > tl: label(c, '-1 DAY', 0, y, 84, '#ff6b5e', a=cl((t - tl - .15) * 5), k=pop(t, tl + .15 + .15 * (i == 6)), glow='#300000')
-    c.get_target().flush(); return fr
+            tx = ts + .22 if r == 5 else ty + .18; kx = pop(t, tx, .35); aa = a * (1 - cl(fall * 4))
+            if kx > 0 and aa > 0:
+                c.save(); c.translate(0, y); c.scale(kx, kx); c.new_path(); c.arc(0, 8, 50, 0, 6.3); c.set_source_rgba(.01, .05, .15, .3 * aa); c.fill(); c.arc(0, 0, 50, 0, 6.3); c.set_source_rgba(*rgb('#ff4154', aa)); c.fill_preserve(); c.set_source_rgba(1, 1, 1, aa); c.set_line_width(8); c.stroke(); c.set_line_width(13); c.set_line_cap(C.LINE_CAP_ROUND); c.move_to(-17, -17); c.line_to(17, 17); c.move_to(17, -17); c.line_to(-17, 17); c.stroke(); c.restore()
+            if fall > 0:                    # the empty slot that is left behind
+                b = cl(fall * 2 - .4); S.rr(c, -262 - BW / 2 + 6, y - BH / 2 + 6, 524 + BW - 12, BH - 12, 20); c.set_source_rgba(.75, .06, .12, .34 * b); c.fill_preserve(); c.set_dash([26, 18], -t * 60); c.set_line_width(7); c.set_source_rgba(*rgb('#ff6b78', b)); c.stroke(); c.set_dash([]); kk = pop(t, tl + .3 + (.12 if r == 0 else 0))
+                if kk > 0: c.save(); c.translate(0, y); c.scale(kk, kk); center(c, 'LOST', 0, 0, 86, '#ffffff'); c.restore()
+    c.restore(); c.get_target().flush(); return fr
 tj = w('s7', 'moved') + .16
 KJ = [(tJ, (-172.4, -13.7, 250, 34, -7)), (w('s7', 'only'), (-173.0, -13.3, 96, 30, 4)), (tj - .05, (-173.0, -13.5, 84, 26, 1)), (tK, (-172.4, -13.7, 150, 20, -3))]
 def jump(t):
