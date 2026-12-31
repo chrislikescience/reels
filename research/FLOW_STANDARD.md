@@ -12,6 +12,15 @@ Their flops are produced as well as their hits. The question decides. Before mak
 5. Does it end on the most surprising fact? BANNED: "Agree?", "Our verdict?", asking for comments in the narration.
 Characters only when a person does something; at most a third of the scenes. Length test this week: 55-70 s if the story has the steps, otherwise shorter. Never pad. At least 2 big camera moves per 10 s.
 
+## 0b. Motion-graphics rules (owner, Dec 31). For every graphic inside a video
+- The graphic comes from the line being explained at that moment. Ask "what is this sentence showing?" and draw exactly that, never a generic board.
+- ZERO emojis, emoticons or text symbols in the visuals, including as icons. Draw every icon as a vector shape.
+- Real vector drawing (cairo in the engine, SVG for mock-ups): crisp shapes, lines, grids, charts. No walls of text.
+- Few words, big, bold, high contrast. One idea per graphic, one accent colour, lots of empty space, light depth (gradient, soft shadow, clean border).
+- Reels stay 9:16; a graphic made on its own is 16:9 unless the owner says vertical.
+- When handing the owner a graphic: show it first, then at most one short sentence.
+- Example: engine/graphics/week_overlap.html (replaces the 10-second week board: links, two breaks, one slide, done).
+
 ## 1. Invent the visual for THIS topic, every time
 There is no house template. Before any code, write the HERO VISUAL: one image that could only belong to this topic and that explains the idea with the sound off. Then make 3-5 different visual ideas around it.
 What they did (6 videos, every frame looked at):
