@@ -27,7 +27,7 @@ def board(t, sp=1.):   # blue drafting board that keeps moving
     if S.BGP is None: S.Dd(8.75)
     k = 1.06 + .03 * noise1(t * .7, 5); ro = .03 * noise1(t, 3) * sp; ox, oy = 200 + 60 * noise1(t * .8, 2), 200 + 60 * noise1(t * .8, 6); M = np.float32([[math.cos(ro) * k, -math.sin(ro) * k, W / 2], [math.sin(ro) * k, math.cos(ro) * k, H / 2]]); M[:, 2] -= M[:, :2] @ np.array([W / 2 + ox, H / 2 + oy]); fr = np.ascontiguousarray(cv2.warpAffine(S.BGP, M, (W, H), borderMode=cv2.BORDER_REFLECT)); return fr, k, ro
 # ---- scene times
-tA = 0.; tB = 1.55; tC = T0('s1') - .12; tG = w('s1', 'ask') - .1; tD = T0('s2') - .1; tE = T0('s3') - .1; tF = w('s4', 'it') - .1; tW = T0('s5') + .55; tJ = T0('s7') - .1; tK = T0('s8') - .12; tL = w('s9', 'and') - .08; tM = T0('s11') - .1
+tA = 0.; tB = 1.55; tC = T0('s1') - .12; tG = w('s1', 'ask') - .1; tD = T0('s2') - .1; tE = T0('s3') - .1; tF = w('s4', 'it') - .1; tW = T0('s5') + .55; tJ = T0('s7') - .1; tK = T0('s8') - .12; tL = w('s9', 'to') - .08; tM = T0('s11') - .1
 def A(t):   # globe dive
     u = out5(t / tB) * .96 + .04 * t / tB; lo, la, R = -30 - 142 * u, 34 - 47 * u, 300 + 190 * u + 60 * t; fr = S.globe(lo, la, R); c = surf(fr); x, y, v = S.gxy(*SAM, lo, la, R); k = pop(t, .55)
     if v > .1 and k > 0:
@@ -202,7 +202,7 @@ def L_(t):   # the same page, twice
     if d > 0: c.save(); c.translate(150, 250); c.scale(d, d); c.new_path(); c.arc(0, 0, 74, 0, 6.3); c.set_source_rgba(*rgb('#ffcf1a')); c.fill_preserve(); c.set_source_rgba(1, 1, 1, 1); c.set_line_width(8); c.stroke(); center(c, 'x2', 0, 0, 72, '#1b1f2e'); c.restore()
     c.get_target().flush(); return fr
 def M(t):   # the borrowed day flies 119 years and drops into the hole
-    tb, ty, tg, te = w('s11', 'borrowed'), w('s11', '119'), w('s11', 'gave'), w('s11', 'back'); go = keyed(t, (ty - .1, 0.), (tg + .02, 1.)); fr, k, ro = board(t); n = night(t); a = 1 - io((t - ty) / .7)
+    tb, ty, tg, te = w('s11', 'borrowed'), w('s11', '119'), w('s11', 'gave'), w('s11', 'back'); go = keyed(t, (ty - .1, 0.), (w('s11', '2011') + .02, 1.)); fr, k, ro = board(t); n = night(t); a = 1 - io((t - ty) / .7)
     if a > .01: fr = np.ascontiguousarray(cv2.addWeighted(fr, 1 - a, n, a, 0))
     c = surf(fr); hx, hy = cell(30); hx += CW_ / 2; hy += CH_ / 2; z = keyed(t, (ty, 1.0), (tg, 1.35), (te + .5, 1.42), (END, 1.30)); off = (1 - out5((t - ty + .1) / .9)) * 1700; land = tg + .16
     c.save(); c.translate(W / 2, H * .42 + off); c.rotate(ro); c.scale(z, z); f = keyed(t, (ty, .55), (tg, .8), (END, .62)); c.translate(-hx * f, -hy * f + 60 * (1 - f)); month(c, hole=1 if t < land else 0, t=t)
