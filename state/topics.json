@@ -2,14 +2,10 @@
  "rules": "See research/VIRAL_RESEARCH.md. Take the first topic with status 'todo'. Verify every fact from at least 2 reliable sources before writing. Mark it 'done' with date and links after posting. Research runs re-rank and add topics.",
  "topics": [
   {
-   "slug": "switzerland_languages",
-   "title": "Why Switzerland Has 4 Languages",
-   "angle": "identity + map fill, follow-up to the Austria reel (Switzerland character returns: 'Leave me out of this'). German ~62%, French ~23%, Italian ~8%, Romansh ~0.5%; the Röstigraben line. Twist: Romansh is a national language spoken by about 1 in 200.",
-   "format": "difference between + map fill",
-   "sources": [
-    "https://www.eda.admin.ch/aboutswitzerland/en/home/gesellschaft/sprachen.html",
-    "https://en.wikipedia.org/wiki/Languages_of_Switzerland"
-   ],
+   "slug": "samoa_skipped_day",
+   "title": "The Country That Skipped a Day",
+   "angle": "SEASONAL Dec 31. Hook: who gets New Year first and last? Kiribati's Line Islands and Samoa/Tonga are near the front, American Samoa near the very end, though Samoa and American Samoa are neighbours. Why: Samoa jumped across the date line by deleting Friday Dec 30, 2011, to share weekdays with Australia and New Zealand. Verify offsets, distance and order with 2 sources.",
+   "format": "seasonal + invisible line",
    "status": "todo"
   },
   {
@@ -25,13 +21,13 @@
    "status": "todo"
   },
   {
-   "slug": "alaska_east_west",
-   "title": "The Most EASTERN Point of the USA Is in Alaska",
-   "angle": "correction + invisible line (180th meridian): Alaska is the northernmost, westernmost (Cape Wrangell, Attu) and, by longitude, easternmost state (Semisopochnoi Island at about 179°46'E, just past the 180° line). Twist: still in the western hemisphere's time zones.",
-   "format": "correction + invisible line (US)",
+   "slug": "switzerland_languages",
+   "title": "Why Switzerland Has 4 Languages",
+   "angle": "identity + map fill, follow-up to the Austria reel (Switzerland character returns: 'Leave me out of this'). German ~62%, French ~23%, Italian ~8%, Romansh ~0.5%; the Röstigraben line. Twist: Romansh is a national language spoken by about 1 in 200.",
+   "format": "difference between + map fill",
    "sources": [
-    "https://www.mentalfloss.com/article/567342/why-alaska-is-americas-easternmost-point",
-    "https://www.worldatlas.com/articles/the-easternmost-point-in-north-america-is-actually-west-of-alaska.html"
+    "https://www.eda.admin.ch/aboutswitzerland/en/home/gesellschaft/sprachen.html",
+    "https://en.wikipedia.org/wiki/Languages_of_Switzerland"
    ],
    "status": "todo"
   },
@@ -43,6 +39,31 @@
    "sources": [
     "https://www.worldstandards.eu/cars/driving-on-the-left/",
     "https://www.mentalfloss.com/article/22735/how-do-countries-choose-which-side-they-drive"
+   ],
+   "status": "todo"
+  },
+  {
+   "slug": "holland_vs_netherlands",
+   "title": "Why the Netherlands Isn't Holland",
+   "angle": "identity correction like Finland: Holland is only 2 of 12 provinces (North and South Holland); the government dropped the 'Holland' branding in 2020. Neighbour-province rivalry characters.",
+   "format": "difference/correction",
+   "status": "todo"
+  },
+  {
+   "slug": "three_kings",
+   "title": "Why Spain's Kids Get Presents on January 6",
+   "angle": "SEASONAL post Jan 5. Three Kings / Epiphany vs Santa; ties back to our Christmas reel.",
+   "format": "seasonal + identity",
+   "status": "todo"
+  },
+  {
+   "slug": "alaska_east_west",
+   "title": "The Most EASTERN Point of the USA Is in Alaska",
+   "angle": "correction + invisible line (180th meridian): Alaska is the northernmost, westernmost (Cape Wrangell, Attu) and, by longitude, easternmost state (Semisopochnoi Island at about 179°46'E, just past the 180° line). Twist: still in the western hemisphere's time zones.",
+   "format": "correction + invisible line (US)",
+   "sources": [
+    "https://www.mentalfloss.com/article/567342/why-alaska-is-americas-easternmost-point",
+    "https://www.worldatlas.com/articles/the-easternmost-point-in-north-america-is-actually-west-of-alaska.html"
    ],
    "status": "todo"
   },
