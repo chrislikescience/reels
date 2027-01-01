@@ -57,7 +57,7 @@ class Build:
     def obj(s, name, mats, c, smooth=True): return mesh(name, np.vstack(s.V), [np.vstack(s.Q) if s.Q else np.zeros((0, 4), int), np.vstack(s.T) if s.T else np.zeros((0, 3), int)], mats, c, [np.concatenate(s.mq) if s.mq else np.zeros(0, int), np.concatenate(s.mt) if s.mt else np.zeros(0, int)], smooth, np.vstack(s.C))
 def fur(V, N, D, L, W, col, rng, lay=.75, droop=.15, seg=2):
     """flat tapered hair strands rooted at V; N normals, D lay direction"""
-    n = len(V); d = nrm(N * (1 - lay) + D * lay + rng.normal(0, .16, (n, 3))); s = nrm(np.cross(d, N) + rng.normal(0, .5, (n, 3))); L = np.broadcast_to(L, n)[:, None]; W = np.broadcast_to(W, n)[:, None]; P1 = V + d * L * .5 + N * L * .06; P2 = V + d * L - N * L * droop; VV = np.stack([V - s * W, V + s * W, P1 - s * W * .75, P1 + s * W * .75, P2], 1).reshape(-1, 3); k = np.arange(n)[:, None] * 5; Q = k + A(0, 1, 3, 2).astype(int); T = k + A(2, 3, 4).astype(int); C = np.broadcast_to(col, (n, 3)) * rng.uniform(.72, 1.25, (n, 1)); return VV, Q, T, np.repeat(C, 5, 0)
+    n = len(V); N = nrm(N); D = np.broadcast_to(D, (n, 3)) + rng.normal(0, .05, (n, 3)); D = nrm(D - N * (D * N).sum(1, keepdims=True)); d = nrm(N * (1 - lay) + D * lay + rng.normal(0, .16, (n, 3))); s = nrm(np.cross(d, N) + rng.normal(0, .5, (n, 3))); L = np.broadcast_to(L, n)[:, None]; W = np.broadcast_to(W, n)[:, None]; P1 = V + d * L * .5 + N * L * .06; P2 = V + d * L - N * L * droop; VV = np.stack([V - s * W, V + s * W, P1 - s * W * .75, P1 + s * W * .75, P2], 1).reshape(-1, 3); k = np.arange(n)[:, None] * 5; Q = k + A(0, 1, 3, 2).astype(int); T = k + A(2, 3, 4).astype(int); C = np.broadcast_to(col, (n, 3)) * rng.uniform(.72, 1.25, (n, 1)); return VV, Q, T, np.repeat(C, 5, 0)
 def scatter(V, Q, n, rng, w=None):
     Tt = np.vstack([Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]]); a, b, c = V[Tt[:, 0]], V[Tt[:, 1]], V[Tt[:, 2]]; N = np.cross(b - a, c - a); ar = np.linalg.norm(N, axis=1) + 1e-12; p = ar * (1 if w is None else w((a + b + c) / 3)); i = rng.choice(len(Tt), n, p=p / p.sum()); u = rng.random((n, 2)); u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u); return a[i] + (b - a)[i] * u[:, :1] + (c - a)[i] * u[:, 1:], N[i] / ar[i][:, None]
 # ---------- materials
@@ -82,9 +82,8 @@ def curves(idb, paths, f0=1, interp='LINEAR'):
     for dp, ix, v in paths:
         fc = cb.fcurves.new(dp, index=ix); n = len(v); fc.keyframe_points.add(n); co = np.empty(2 * n, np.float32); co[::2] = np.arange(f0, f0 + n); co[1::2] = v; fc.keyframe_points.foreach_set('co', co); fc.keyframe_points.foreach_set('interpolation', np.full(n, {'LINEAR': 1, 'CONSTANT': 0}[interp], np.int32)); fc.update()
 def quat(M):
-    """(n,3,3) to continuous quaternions wxyz"""
-    M = np.asarray(M); q = np.empty((len(M), 4)); q[:, 0] = np.sqrt(np.maximum(0, 1 + M[:, 0, 0] + M[:, 1, 1] + M[:, 2, 2])) / 2; q[:, 1] = np.sqrt(np.maximum(0, 1 + M[:, 0, 0] - M[:, 1, 1] - M[:, 2, 2])) / 2; q[:, 2] = np.sqrt(np.maximum(0, 1 - M[:, 0, 0] + M[:, 1, 1] - M[:, 2, 2])) / 2; q[:, 3] = np.sqrt(np.maximum(0, 1 - M[:, 0, 0] - M[:, 1, 1] + M[:, 2, 2])) / 2; q[:, 1] = np.copysign(q[:, 1], M[:, 2, 1] - M[:, 1, 2]); q[:, 2] = np.copysign(q[:, 2], M[:, 0, 2] - M[:, 2, 0]); q[:, 3] = np.copysign(q[:, 3], M[:, 1, 0] - M[:, 0, 1]); q = nrm(q)
-    s = np.where((q[1:] * q[:-1]).sum(1) < 0, -1, 1); q[1:] *= np.cumprod(s)[:, None]; return q
+    """(n,3,3) to continuous quaternions wxyz, safe at half turns"""
+    M = np.asarray(M, float); m = lambda a, b: M[:, a, b]; t = np.stack([1 + m(0, 0) + m(1, 1) + m(2, 2), 1 + m(0, 0) - m(1, 1) - m(2, 2), 1 - m(0, 0) + m(1, 1) - m(2, 2), 1 - m(0, 0) - m(1, 1) + m(2, 2)], 1); a, b, c = m(2, 1) - m(1, 2), m(0, 2) - m(2, 0), m(1, 0) - m(0, 1); d, e, f = m(0, 1) + m(1, 0), m(0, 2) + m(2, 0), m(1, 2) + m(2, 1); C = np.stack([np.stack([t[:, 0], a, b, c], 1), np.stack([a, t[:, 1], d, e], 1), np.stack([b, d, t[:, 2], f], 1), np.stack([c, e, f, t[:, 3]], 1)], 1); q = nrm(C[np.arange(len(M)), np.argmax(t, 1)]); s = np.where((q[1:] * q[:-1]).sum(1) < 0, -1, 1); q[1:] *= np.cumprod(s)[:, None]; return q
 def move(o, P, M=None, f0=1, S=None, interp='LINEAR'):
     P = np.asarray(P); c = [('location', i, P[:, i]) for i in range(3)]
     if M is not None: o.rotation_mode = 'QUATERNION'; q = quat(M); c += [('rotation_quaternion', i, q[:, i]) for i in range(4)]
@@ -132,7 +131,7 @@ def pc2(o, X, f0, path, before=None):
 # ---------- physics
 class Petals:
     """Position based cloth for N petals, each a (nu,nv) sheet fixed at its base: stretch, shear and bending links, plus collisions with feet."""
-    def __init__(s, X, stiff=.05, sub=6, it=6):
+    def __init__(s, X, stiff=.05, sub=6, it=6, w=None, goal=None):
         s.X0 = X.copy(); s.x = X.copy(); s.v = np.zeros_like(X); s.sub, s.it = sub, it; N, nu, nv, _ = X.shape; s.links = []
         for du, dv, k in ((1, 0, 1.), (0, 1, 1.), (1, 1, .6), (1, -1, .6), (2, 0, .32), (0, 2, .5), (4, 0, .10)):
             for ph in range(2):
@@ -140,7 +139,9 @@ class Petals:
                 if not du: jv = jv[(jv // dv) % 2 == ph]
                 if len(iu) and len(jv): a = np.ix_(range(N), iu, jv); b = np.ix_(range(N), iu + du, jv + dv); s.links.append((a, b, np.linalg.norm(X[a] - X[b], axis=-1, keepdims=True), k))
         u = np.linspace(0, 1, nu)[None, :, None, None]; s.w = (u > .07).astype(float) + 0 * X[..., :1]; s.goal = np.clip(stiff * (1.02 - u) ** 1.5 + stiff * .10, 0, 1)
-    def step(s, cols, rest=None, grav=-2.0, wind=None, dt=1 / FPS):
+        if w is not None: s.w = w
+        if goal is not None: s.goal = goal
+    def step(s, cols, rest=None, grav=-2.0, wind=None, dt=1 / FPS, grips=(), floor=None):
         """cols: list of (p0, p1, radius): feet moving from p0 to p1 in this frame"""
         rest = s.X0 if rest is None else rest; h = dt / s.sub; lo, hi = s.x.min((1, 2)), s.x.max((1, 2)); near = [np.where(((c1 > lo - 1) & (c1 < hi + 1)).all(1))[0] for c0, c1, r in cols]
         for q in range(s.sub):
@@ -156,5 +157,7 @@ class Petals:
                     if not len(ix): continue
                     g = p[ix]; d = g - c; r = np.linalg.norm(d, axis=-1, keepdims=True); pen = np.maximum(0, rad - r)
                     if (pen > 0).any(): n = d / (r + 1e-9); n = np.where(n[..., 2:] > -.2, n * A(1, 1, 0) + A(0, 0, -1.), n); p[ix] = g + nrm(n) * pen * np.minimum(s.w[ix], 1)
+                for g, tg in grips: p += g * (tg - p) * np.minimum(s.w, 1)
+                if floor is not None: p[..., 2] = np.maximum(p[..., 2], floor)
             s.v = (p - s.x) / h * .985; s.x = p
         return s.x.copy()
