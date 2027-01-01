@@ -21,6 +21,12 @@ git clone https://github.com/chrislikescience/reels.git && cd reels && bash setu
 Music: stage `C:\Users\foste\Downloads\Cornfield Chase • Hans Zimmer).mp3` from the PC with device_stage_files,
 then `export MUSIC=<staged path>`. Never commit the music file (copyrighted).
 
+## 0.5 Read today's research brief
+state/daily_brief.md is rewritten every morning (~8:30 AM ET) by the daily research job from yesterday's numbers,
+GeoGlobeTales' newest Shorts and a frame study. Apply its "DO TODAY" items in today's reel unless they clash with the
+owner's rules or today's test in state/week_experiment.md; if you skip one, write why in week_experiment.md.
+Mention which brief item you applied in the final message to the owner.
+
 ## 1. Learn from the numbers (5 min)
 - Windsor get_data: Instagram media_views, media_reel_avg_watch_time, media_reel_skip_rate, media_shares,
   media_saved per reel; YouTube video_view_count, average_view_percentage per video. Add a row per reel to
