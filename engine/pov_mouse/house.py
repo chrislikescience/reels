@@ -55,7 +55,7 @@ def make(bee, out):
     # ---- out of the hole, across the tiles
     a, e = 190, 300; h = np.arange(a, e); x = key(h, [(a, 0), (212, .4), (228, .6), (262, 10), (290, 19.6), (e, 20)]); y = key(h, [(a, -1.5), (206, 4.2), (226, 5.2), (250, 46), (280, 106), (294, 121.2), (e, 122.6)]); dst = np.r_[0, np.cumsum(np.hypot(np.diff(x), np.diff(y)))]; spd = np.gradient(dst); P[a:e] = np.stack([x, y, FL - .15 + .5 * np.abs(np.sin(dst / 6.5 * math.pi)) * np.clip(spd, 0, 1)], 1); FW[a:e] = nrm(key(h, [(a, (0, 1, -.05)), (204, (.1, 1, .10)), (216, (-.25, 1, .42)), (230, (.40, 1, .50)), (244, (.20, 1, .12)), (270, (.24, 1, .10)), (288, (.04, 1, .5)), (e, (.0, .55, 1.))]) - A(0, 0, .05) * np.cos(dst / 6.5 * 2 * math.pi)[:, None]); pw, _ = mouse.gait(P[a:e], look(nrm(FW[a:e] * A(1, 1, 0))), Flat(lambda x, y: 0.), stride=5.2, ahead=2.9, wide=.66, duty=.45, lift=.9); setp(a, e, pw)
     # ---- up the tablecloth
-    a, e = 300, 400; h = np.arange(a, e); n = e - a; X0 = KT.panel(*XC); nz, nx = X0.shape[1:3]; of = lambda x, z: np.where(KT.TZ - z < .01, 0, KT.drape(x, KT.TZ - z)) * np.minimum(1, np.maximum(0, KT.TZ - z) / 1.5); zc = key(h, [(a, FL + .4), (310, 8), (345, 30), (380, 58), (392, 69), (e, KT.TZ + FL + .3)]); xc = key(h, [(a, 20), (325, 20.8), (350, 19.4), (375, 20.4), (e, 20)]); yc = KT.TY[0] - of(xc, np.minimum(zc, KT.TZ - 1.)) - key(h, [(a, 2.2), (312, 2.15), (386, 2.15), (394, 1.2), (e, -2.0)]); P[a:e] = np.stack([xc, yc, zc], 1); FW[a:e] = nrm(key(h, [(a, (0, .55, 1.)), (312, (0, .34, 1)), (340, (.12, .34, 1)), (365, (-.12, .36, 1)), (384, (0, .5, 1)), (393, (0, 1, .25)), (e, (0, 1, -.15))])); RL[a:e] = .09 * np.sin(zc / 3.4 * math.pi)
+    a, e = 300, 400; h = np.arange(a, e); n = e - a; X0 = KT.panel(*XC); nz, nx = X0.shape[1:3]; of = lambda x, z: np.where(KT.TZ - z < .01, 0, KT.drape(x, KT.TZ - z)) * np.minimum(1, np.maximum(0, KT.TZ - z) / 1.5); zc = key(h, [(a, FL + .4), (310, 8), (345, 30), (380, 58), (392, 69), (e, KT.TZ + FL + .3)]); xc = key(h, [(a, 20), (325, 20.8), (350, 19.4), (375, 20.4), (e, 20)]); yc = KT.TY[0] - of(xc, np.minimum(zc, KT.TZ - 1.)) - key(h, [(a, 2.2), (308, 3.15), (384, 3.15), (394, 1.3), (e, -2.0)]); P[a:e] = np.stack([xc, yc, zc], 1); FW[a:e] = nrm(key(h, [(a, (0, .55, 1.)), (312, (0, .46, 1)), (340, (.10, .48, 1)), (365, (-.10, .48, 1)), (384, (0, .55, 1)), (393, (0, 1, .25)), (e, (0, 1, -.15))])); RL[a:e] = .09 * np.sin(zc / 3.4 * math.pi)
     class CL:
         def project(s, p, i): return A(p[0], min(p[2], KT.TZ + 2.6 + 0 * p[1]), 0)
         def at(s, q, j):
@@ -63,17 +63,17 @@ def make(bee, out):
             if z < KT.TZ: p = A(q[0], KT.TY[0] - of(q[0], z), z); N = A(0, -1, .12)
             else: p = A(q[0], KT.TY[0] + (z - KT.TZ), KT.TZ + .05); N = A(0, -.2, 1)
             return np.tile(p, (m, 1)), np.tile(nrm(N), (m, 1))
-    Rg = look(FW[a:e], RL[a:e]); pw, hits = mouse.gait(P[a:e], np.stack([Rg[:, :, 0], np.tile(A(0, .0, 1.), (n, 1)), np.tile(A(0, -1., 0), (n, 1))], -1), CL(), stride=5.2, ahead=2.7, wide=.62, duty=.62, lift=.8); SM = KT.panel(*XC); U = X0[0, ..., 0]; Zr = X0[0, ..., 2]; wb = np.ones((1, nz, nx, 1)); wb[:, 0] = 0; wb[:, :, 0] = 0; wb[:, :, -1] = 0; CS = flower.Petals(X0, w=wb, goal=np.full((1, nz, nx, 1), .0012), it=14); mat_ = {t: np.zeros((n, 3)) for t in 'LR'}; pull = {t: np.zeros((n, 3)) for t in 'LR'}
+    Rg = look(FW[a:e], RL[a:e]); pw, hits = mouse.gait(P[a:e], np.stack([Rg[:, :, 0], np.tile(A(0, .0, 1.), (n, 1)), np.tile(A(0, -1., 0), (n, 1))], -1), CL(), stride=5.2, ahead=2.9, wide=.80, duty=.62, lift=.8); SM = KT.panel(*XC); U = X0[0, ..., 0]; Zr = X0[0, ..., 2]; wb = np.ones((1, nz, nx, 1)); wb[:, 0] = 0; wb[:, :, 0] = 0; wb[:, :, -1] = 0; CS = flower.Petals(X0, w=wb, goal=np.full((1, nz, nx, 1), .0012), it=14); mat_ = {t: np.zeros((n, 3)) for t in 'LR'}; pull = {t: np.zeros((n, 3)) for t in 'LR'}
     for t, k, q0, q1, cc in hits:
         if q1 <= q0 or cc[1] >= KT.TZ: continue
-        ld = pw[t][2][q0:q1]; u = np.linspace(0, 1, q1 - q0); dp = np.stack([(.25 if t == 'L' else -.25) * ld, -1.15 * ld, -(.9 + 1.7 * u) * ld], 1); pull[t][q0:q1] = dp; mat_[t][q0:q1] = (*cc[:2], 1)
+        ld = pw[t][2][q0:q1]; u = np.linspace(0, 1, q1 - q0); dp = np.stack([(.25 if t == 'L' else -.25) * ld, -1.55 * ld, -(1.1 + 1.9 * u) * ld], 1); pull[t][q0:q1] = dp; mat_[t][q0:q1] = (*cc[:2], 1)
     for t in 'LR': pw[t][0] = pw[t][0] + pull[t]; pw[t][4] = pw[t][4] + .30 * pw[t][2]; pw[t][3] = np.tile(A(0, 0, 1.), (n, 1)) * (pw[t][1][:, 2:] < .8) + A(0, 1., 0) * (pw[t][1][:, 2:] >= .8)
     setp(a, e, pw); FC = e + 30 - 296; oc = np.zeros((FC, nz * nx, 3), np.float32)
     for i in range(FC):
         gr = []; k = i - 4
         if 0 <= k < n:
             for t in 'LR':
-                if pw[t][2][k] > .02 and mat_[t][k, 2]: wg = np.exp(-((U - mat_[t][k, 0]) ** 2 + (Zr - mat_[t][k, 1]) ** 2) / .85 ** 2)[None, ..., None] * .95; gr.append((wg * (wg > .05) * pw[t][2][k], X0 + pull[t][k]))
+                if pw[t][2][k] > .02 and mat_[t][k, 2]: wg = np.exp(-((U - mat_[t][k, 0]) ** 2 + (Zr - mat_[t][k, 1]) ** 2) / .8 ** 2)[None, ..., None] * .95; gr.append((wg * (wg > .05) * pw[t][2][k], X0 + pull[t][k]))
         oc[i] = CS.step([], grips=gr, grav=-9.).reshape(-1, 3)
     i = np.arange(nz - 1)[:, None] * nx; j = np.arange(nx - 1)[None]; pan = mesh('ClimbCloth', X0.reshape(-1, 3), [np.stack([i + j, i + j + 1, i + nx + j + 1, i + nx + j], -1).reshape(-1, 4)], cm, 'KITCHEN', attr=np.stack([U, KT.TY[0] - (KT.TZ - Zr), 0 * U], -1).reshape(-1, 3)); pc2(pan, oc, 297, pc('cloth')); sb = pan.modifiers.new('s', 'SUBSURF'); sb.levels = 0; sb.render_levels = 1; log('cloth pull cm', np.abs(oc - X0.reshape(-1, 3)).max())
     light('climbkey', 'AREA', (-14, KT.TY[0] - 12, 52), 21000, (1, .70, .42), 7, (21, KT.TY[0], 30), 'KITCHEN', 60)
