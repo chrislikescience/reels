@@ -78,7 +78,8 @@ def animate(K, chest, hips, headpos, headdir, paws, hind, claws, jaw, tail, f0=1
             l = [np.linalg.norm(T[e + g + str(k)] - H[e + g + str(k)]) for k in range(3)]
             if g == 'f': pos, fw, up = paws[e]; fw = nrm(np.broadcast_to(fw, (F, 3))); up = nrm(np.broadcast_to(up, (F, 3))); up = nrm(up - fw * (up * fw).sum(1, keepdims=True)); BR = np.stack([np.cross(fw, up), fw, up], -1); wr = pos - fw * 2.6 + up * 1.5; S = chest + np.einsum('fij,j->fi', R, A(sg * 4.2, 0, -2.5)); pole = -ax + R[:, :, 2] * -.2
             else: pos = hind[e]; fw = nrm(ax * A(1, 1, .0) + 1e-6); up = A(0, 0, 1) + 0 * fw; BR = look(fw); wr = pos - fw * 2.2 + up * 5.; S = hips + np.einsum('fij,j->fi', R, A(sg * 4.2, 2, -2)); pole = ax
-            l1 = np.full((F, 1), l[0]); reach = np.linalg.norm(wr - S, axis=1, keepdims=True); k_ = np.maximum(1, reach / ((l[0] + l[1]) * .985)); kn, _ = ik2(S, S + (wr - S) / k_, l[0], l[1], pole + 0 * S); 
+            l1 = np.full((F, 1), l[0]); reach = np.linalg.norm(wr - S, axis=1, keepdims=True); k_ = np.maximum(1, reach / ((l[0] + l[1]) * .985)); kn, w2_ = ik2(S, S + (wr - S) / k_, l[0], l[1], pole + 0 * S); wr = wr if g == 'f' else w2_
+            
             if g == 'f': kn = wr + nrm(kn - wr) * l[1]           # keep the foot where it lands even at full stretch
             J[e + g + '0'] = (kn - nrm(kn - S) * l[0] if g == 'f' else S, kn, R); J[e + g + '1'] = (kn, wr, R); ft = wr + fw * l[2] * (1 if g == 'f' else .75) - up * (1.35 if g == 'f' else 3.4); ft = wr + nrm(ft - wr) * l[2]; J[e + g + '2'] = (wr, ft, BR); base = T[e + g + '2']; ext = claws[e] if g == 'f' else 0 * f
             for i in range(4):
